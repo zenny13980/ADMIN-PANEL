@@ -70,6 +70,11 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
       <button class="pill warn" onclick="saveCfg()">Salvează</button><button class="pill dark" onclick="clearNotice()">Șterge anunț</button><button class="pill dark" onclick="copyText(location.href.split('#')[0]+'#admin','admMsg')">Copiază #admin</button>
     </div>
     <div class="step">
+      <b>MEMBRI CARE AU INTRAT (<span id="visitCount">0</span>)</b>
+      <pre id="visitOut" style="display:block"></pre>
+      <button class="pill dark" onclick="clearVisits()">Șterge vizite</button>
+    </div>
+    <div class="step">
       <label class="lbl" for="modNick">Sancțiune Staff</label><input id="modNick" class="inp" placeholder="Nick jucător">
       <select id="modType" class="sel" style="margin-top:6px"><option>WARN</option><option>MUTE</option><option>KICK</option><option>BAN</option></select>
       <input id="modReason" class="inp" style="margin-top:6px" placeholder="Motiv / durată">
@@ -89,26 +94,29 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
 </div>
 
 <script>
-var mode="login",users={},currentUser="",cfg={status:"not_ready",ip:"play.laguna-smp.ro",notice:""},logs=[];
-function load(){try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};cfg=Object.assign(cfg,JSON.parse(localStorage.getItem("laguna_cfg")||"{}")||{});logs=JSON.parse(localStorage.getItem("laguna_logs")||"[]")||[];currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){}try{if(!currentUser&&window.name.indexOf("LAGUNA:")===0){var d=JSON.parse(window.name.slice(7));users=d.users||users;currentUser=d.session||"";}}catch(e){}}
-function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));localStorage.setItem("laguna_cfg",JSON.stringify(cfg));localStorage.setItem("laguna_logs",JSON.stringify(logs.slice(-15)));currentUser?localStorage.setItem("laguna_s",currentUser):localStorage.removeItem("laguna_s");currentUser?sessionStorage.setItem("laguna_s",currentUser):sessionStorage.removeItem("laguna_s");window.name="LAGUNA:"+JSON.stringify({users:users,session:currentUser});}catch(e){}}
+var mode="login",users={},currentUser="",cfg={status:"not_ready",ip:"play.laguna-smp.ro",notice:""},logs=[],visits={},lastTracked="";
+function load(){try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};cfg=Object.assign(cfg,JSON.parse(localStorage.getItem("laguna_cfg")||"{}")||{});logs=JSON.parse(localStorage.getItem("laguna_logs")||"[]")||[];visits=JSON.parse(localStorage.getItem("laguna_visits")||"{}")||{};currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){}try{if(!currentUser&&window.name.indexOf("LAGUNA:")===0){var d=JSON.parse(window.name.slice(7));users=d.users||users;currentUser=d.session||"";}}catch(e){}}
+function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));localStorage.setItem("laguna_cfg",JSON.stringify(cfg));localStorage.setItem("laguna_logs",JSON.stringify(logs.slice(-15)));localStorage.setItem("laguna_visits",JSON.stringify(visits));currentUser?localStorage.setItem("laguna_s",currentUser):localStorage.removeItem("laguna_s");currentUser?sessionStorage.setItem("laguna_s",currentUser):sessionStorage.removeItem("laguna_s");window.name="LAGUNA:"+JSON.stringify({users:users,session:currentUser});}catch(e){}}
+function trackVisit(nick){if(!nick||lastTracked===nick)return;lastTracked=nick;var k=nick.toLowerCase(),t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});var cur=visits[k]||{name:nick,count:0,last:t};cur.name=nick;cur.count+=1;cur.last=t;visits[k]=cur;save();renderVisits();}
+function renderVisits(){var arr=Object.keys(visits).map(function(k){return visits[k];});visitCount.textContent=arr.length;visitOut.textContent=arr.length?arr.map(function(v){return "• "+v.name+" — "+v.count+"x (ult: "+v.last+")";}).join("\n"):"Nicio intrare înregistrată.";}
+function clearVisits(){visits={};lastTracked="";save();renderVisits();admMsg.textContent="Vizite șterse.";}
 function addLog(txt){var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});logs.push("["+t+"] "+txt);logs=logs.slice(-15);save();renderLogs();}
 function renderLogs(){logOut.textContent=logs.length?"AUDIT LOG:\n"+logs.join("\n"):"AUDIT LOG: gol";}
 function clearLogs(){logs=[];save();renderLogs();admMsg.textContent="Log șters.";}
-function applyCfg(){ipDisplay.textContent=cfg.ip;admStatus.value=cfg.status;admIp.value=cfg.ip;admNotice.value=cfg.notice;globalNotice.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";globalNotice.classList.toggle("show",!!cfg.notice);var k=Object.keys(users);userList.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");renderLogs();}
+function applyCfg(){ipDisplay.textContent=cfg.ip;admStatus.value=cfg.status;admIp.value=cfg.ip;admNotice.value=cfg.notice;globalNotice.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";globalNotice.classList.toggle("show",!!cfg.notice);var k=Object.keys(users);userList.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");renderVisits();renderLogs();}
 function saveCfg(){cfg={status:admStatus.value,ip:(admIp.value||"play.laguna-smp.ro").trim(),notice:(admNotice.value||"").trim()};save();applyCfg();addLog("Cfg -> "+cfg.status+(cfg.notice?" | "+cfg.notice:""));admMsg.textContent="Salvat.";}
 function clearNotice(){admNotice.value="";saveCfg();}
 function openAdminDirect(e){if(e)e.preventDefault();if(!currentUser){currentUser="Admin";save();}location.hash="#admin";render();openPanel("pAdmin");}
-function render(){var isAdm=location.hash==="#admin";authScreen.style.display=(currentUser||isAdm)?"none":"block";siteScreen.style.display=(currentUser||isAdm)?"block":"none";if(!(currentUser||isAdm))return;topNick.textContent=currentUser||"Admin";applyCfg();if(isAdm)openPanel("pAdmin");}
+function render(){var isAdm=location.hash==="#admin";authScreen.style.display=(currentUser||isAdm)?"none":"block";siteScreen.style.display=(currentUser||isAdm)?"block":"none";if(!(currentUser||isAdm))return;topNick.textContent=currentUser||"Admin";if(currentUser&&currentUser!=="Admin")trackVisit(currentUser);applyCfg();if(isAdm)openPanel("pAdmin");}
 function setMode(m){mode=m;tLogin.className="tab"+(m==="login"?" active":"");tReg.className="tab"+(m==="reg"?" active":"");accBtn.textContent=m==="reg"?"Creează cont":"Intră în cont";accMsg.textContent="";}
-function authSubmit(){var raw=accUser.value.trim(),k=raw.toLowerCase(),p=accPass.value;if(k.length<2||p.length<4){accMsg.textContent="User min 2, parolă min 4.";return;}if(mode==="login"&&users[k]&&users[k]!==p){accMsg.textContent="Parolă greșită.";return;}users[k]=p;currentUser=raw;save();accPass.value="";render();}
-function logout(){currentUser="";if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);save();render();}
+function authSubmit(){var raw=accUser.value.trim(),k=raw.toLowerCase(),p=accPass.value;if(k.length<2||p.length<4){accMsg.textContent="User min 2, parolă min 4.";return;}if(mode==="login"&&users[k]&&users[k]!==p){accMsg.textContent="Parolă greșită.";return;}users[k]=p;currentUser=raw;lastTracked="";save();accPass.value="";render();}
+function logout(){currentUser="";lastTracked="";if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);save();render();}
 function openPanel(id){["pWelcome","pInstagram","pTikTok","pStore","pRules","pAdmin"].forEach(function(x){var el=document.getElementById(x);if(el)el.classList.toggle("open",x===id);});topRole.textContent=id==="pAdmin"?"Admin":"Jucător";}
 function togglePanel(id){var el=document.getElementById(id);openPanel(el&&el.classList.contains("open")?"":id);}
 function copyIp(){ipMsg.textContent=cfg.status==="not_ready"?"Nu e gata server încă.":cfg.status==="maintenance"?"Server în mentenanță.":"";if(cfg.status==="online")copyText(cfg.ip,"ipMsg");}
 function makeCmd(){var n=modNick.value.trim();if(!n){admMsg.textContent="Introdu nick.";return;}var cmd="/"+modType.value.toLowerCase()+" "+n+" "+(modReason.value||"Regulament").trim();cmdOut.textContent=cmd;cmdOut.style.display="block";addLog(cmd);copyText(cmd,"admMsg");}
 function makeCheck(){var n=(chkNick.value||"jucător").trim(),lbl=chkType.options[chkType.selectedIndex].text,done=[c1.checked?"dovadă":"-",c2.checked?"istoric":"-",c3.checked?"confirmare":"-"].join("/");var txt="["+lbl+"] "+n+" -> "+done;chkOut.textContent=txt;chkOut.style.display="block";addLog(txt);copyText(txt,"admMsg");}
-function exportCfg(){var s=JSON.stringify({cfg:cfg,users:Object.keys(users).length,logs:logs.length,by:currentUser},null,2);expOut.textContent=s;expOut.style.display="block";addLog("Export JSON");copyText(s,"admMsg");}
+function exportCfg(){var s=JSON.stringify({cfg:cfg,users:Object.keys(users).length,visits:Object.keys(visits).length,logs:logs.length,by:currentUser},null,2);expOut.textContent=s;expOut.style.display="block";addLog("Export JSON");copyText(s,"admMsg");}
 function copyText(t,id){var o=document.getElementById(id);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){if(o)o.textContent="Copiat: "+t;},function(){if(o)o.textContent=t;});else if(o)o.textContent=t;}
 window.addEventListener("hashchange",render);load();render();
 </script>
