@@ -7,22 +7,26 @@
   <style>
     *{box-sizing:border-box}
     body{margin:0;padding:14px;background:#1e1f22;color:#f3f4f6;font-family:system-ui,-apple-system,Arial,sans-serif}
-    .box{max-width:620px;margin:0 auto;background:#2b2d31;border:2px solid #5865f2;border-radius:16px;padding:16px}
+    .box{max-width:680px;margin:0 auto;background:#2b2d31;border:2px solid #5865f2;border-radius:16px;padding:16px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
     .badge{padding:4px 10px;border-radius:999px;background:#5865f2;font-size:12px;font-weight:700}
-    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-    .tab{padding:10px 8px;border-radius:10px;border:1px solid #404249;background:#1e1f22;color:#b5bac1;font-weight:700;font-size:13px;cursor:pointer}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+    @media (max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
+    .tab{padding:10px 8px;border-radius:10px;border:1px solid #404249;background:#1e1f22;color:#b5bac1;font-weight:700;font-size:12px;cursor:pointer}
     .tab.active{background:#5865f2;border-color:#93c5fd;color:#fff}
     .sec{display:none}.sec.open{display:block}
     .card{background:#1e1f22;border-left:4px solid #5865f2;border-radius:12px;padding:14px;margin-bottom:12px}
     .lbl{display:block;margin:10px 0 4px;font-size:11px;font-weight:700;color:#b5bac1;text-transform:uppercase}
     .inp,.sel{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #4e5058;background:#111318;color:#fff;font-size:14px}
-    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .btn{padding:9px 13px;border:0;border-radius:8px;background:#5865f2;color:#fff;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+    .btn{padding:8px 12px;border:0;border-radius:8px;background:#5865f2;color:#fff;font-weight:700;font-size:12px;cursor:pointer;text-decoration:none;display:inline-block}
     .ok{background:#23a55a}.secBtn{background:#4e5058}.bad{background:#da373c}.gold{background:#f5bd38;color:#1b1305}
     .item{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;margin:7px 0;border-radius:10px;background:#111318;border:1px solid #383a40;font-size:13px}
     .rpill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#313338;color:#fff}
     .r-owner{background:#f5bd38;color:#1b1305}.r-admin{background:#da373c}.r-moderator{background:#5865f2}.r-helper{background:#23a55a}
+    .r-immortal{background:#9333ea}.r-infernal{background:#ea580c}.r-willow{background:#0d9488}
+    .stats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .stat-chip{padding:5px 9px;border-radius:8px;background:#111318;border:1px solid #383a40;font-size:12px}
     .linkbox{margin-top:10px;padding:10px;border-radius:8px;background:#111318;border:1px solid #404249;font-size:12px;color:#fde68a;word-break:break-all;white-space:pre-wrap}
     .msg{margin-top:10px;font-size:12px;color:#93c5fd;min-height:16px}
     .muted{color:#94a3b8;font-size:12px}
@@ -32,17 +36,45 @@
   <div class="box">
     <div class="top">
       <h2 style="margin:0;font-size:20px">LAGUNA STAFF — Admin Panel</h2>
-      <span class="badge">3 MENIURI</span>
+      <span class="badge">ADMIN</span>
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="tab active" data-t="mRanks" type="button">Ranks Set for Site</button>
+      <button class="tab active" data-t="mWhoRanks" type="button">Cine are Rank</button>
+      <button class="tab" data-t="mRanks" type="button">Setează Rank</button>
       <button class="tab" data-t="mLogs" type="button">Logs</button>
       <button class="tab" data-t="mMembers" type="button">Membri Site</button>
     </div>
 
-    <!-- MENIU 1: RANKS SET FOR SITE -->
-    <section id="mRanks" class="sec open">
+    <!-- MENIU 1: CINE ARE RANK-URI PE SITE -->
+    <section id="mWhoRanks" class="sec open">
+      <div class="card" style="border-left-color:#f5bd38">
+        <div id="rankStats" class="stats"></div>
+        <div class="row" style="margin-top:0">
+          <input id="whoSearch" class="inp" style="flex:1;min-width:170px" placeholder="Caută jucător după nickname...">
+          <select id="whoFilterRank" class="sel" style="width:auto;min-width:145px">
+            <option value="">Toate rank-urile</option>
+            <option value="Owner">Owner</option>
+            <option value="Admin">Admin</option>
+            <option value="Moderator">Moderator</option>
+            <option value="Helper">Helper</option>
+            <option value="Immortal">Immortal</option>
+            <option value="Infernal">Infernal</option>
+            <option value="Willow">Willow</option>
+            <option value="Member">Member</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="impRanksBtn" class="btn secBtn" type="button">Import ranks.json</button>
+          <button id="expWhoJson" class="btn gold" type="button">Copiază ranks.json</button>
+        </div>
+        <input id="impRanksIn" class="inp" style="margin-top:8px" placeholder='Lipește JSON din ranks.json (ex: {"zenny":{"nick":"Zenny","rank":"Owner"}})'>
+      </div>
+      <div id="whoRanksList"></div>
+    </section>
+
+    <!-- MENIU 2: RANKS SET FOR SITE -->
+    <section id="mRanks" class="sec">
       <div class="card" style="border-left-color:#23a55a">
         <label class="lbl" for="siteUrl">URL Site LAGUNA</label>
         <input id="siteUrl" class="inp" value="https://zenny13980.github.io/LAGUNA/">
@@ -73,10 +105,9 @@
           <a id="openSiteBtn" class="btn gold" href="#" target="_blank" rel="noopener">Deschide site-ul cu rank-urile</a>
         </div>
       </div>
-      <div id="ranksList"></div>
     </section>
 
-    <!-- MENIU 2: LOGS -->
+    <!-- MENIU 3: LOGS -->
     <section id="mLogs" class="sec">
       <div class="card" style="border-left-color:#f5bd38">
         <input id="logFilter" class="inp" placeholder="Filtrează logurile (ex: rank, login, Zenny)">
@@ -88,7 +119,7 @@
       </div>
     </section>
 
-    <!-- MENIU 3: MEMBRI CARE AU INTRAT PE SITE -->
+    <!-- MENIU 4: MEMBRI CARE AU INTRAT PE SITE -->
     <section id="mMembers" class="sec">
       <div class="card" style="border-left-color:#93c5fd">
         <input id="memSearch" class="inp" placeholder="Caută membru după nickname...">
@@ -107,7 +138,8 @@
 
   <script>
     (function(){
-      var K="LAGUNA_ADMIN_V3",$=function(id){return document.getElementById(id);};
+      var K="LAGUNA_ADMIN_V4",ORDER=["Owner","Admin","Moderator","Helper","Immortal","Infernal","Willow","Member"];
+      var $=function(id){return document.getElementById(id);};
       var state={
         siteUrl:"https://zenny13980.github.io/LAGUNA/",
         ranks:{},
@@ -137,6 +169,9 @@
         if(k==="admin")return "rpill r-admin";
         if(k==="moderator")return "rpill r-moderator";
         if(k==="helper")return "rpill r-helper";
+        if(k==="immortal")return "rpill r-immortal";
+        if(k==="infernal")return "rpill r-infernal";
+        if(k==="willow")return "rpill r-willow";
         return "rpill";
       }
       function makeShareUrl(){
@@ -145,29 +180,76 @@
         return base+"#ranks="+encodeURIComponent(JSON.stringify(state.ranks));
       }
 
-      function renderRanks(){
+      function renderWhoRanks(){
         var keys=Object.keys(state.ranks);
-        if(!keys.length){
-          $("ranksList").innerHTML='<div class="muted">Niciun rank setat încă.</div>';
-          $("rankLinkOut").style.display="none";
-          $("openSiteRow").style.display="none";
+        var counts={};
+        keys.forEach(function(k){
+          var r=state.ranks[k].rank||"Member";
+          counts[r]=(counts[r]||0)+1;
+        });
+        $("rankStats").innerHTML='<div class="stat-chip">Total cu rank: <b>'+keys.length+'</b></div>'
+          +ORDER.filter(function(r){return counts[r];}).map(function(r){
+            return '<div class="stat-chip"><span class="'+badgeClass(r)+'">'+r+'</span> <b>'+counts[r]+'</b></div>';
+          }).join("");
+
+        var q=($("whoSearch").value||"").trim().toLowerCase();
+        var rf=$("whoFilterRank").value;
+        var filtered=keys.filter(function(k){
+          var it=state.ranks[k];
+          var matchName=!q||it.nick.toLowerCase().indexOf(q)!==-1;
+          var matchRank=!rf||it.rank===rf;
+          return matchName&&matchRank;
+        }).sort(function(a,b){
+          return ORDER.indexOf(state.ranks[a].rank)-ORDER.indexOf(state.ranks[b].rank);
+        });
+
+        if(!filtered.length){
+          $("whoRanksList").innerHTML='<div class="muted">Niciun jucător găsit cu rank pe site.</div>';
           return;
         }
-        $("ranksList").innerHTML=keys.map(function(k){
+
+        $("whoRanksList").innerHTML=filtered.map(function(k){
           var it=state.ranks[k];
-          return '<div class="item"><div><b>'+esc(it.nick)+'</b> <span class="'+badgeClass(it.rank)+'">'+esc(it.rank)+'</span></div>'
-            +'<button class="btn bad" data-del-rank="'+esc(k)+'" type="button">Scoate</button></div>';
+          return '<div class="item">'
+            +'<div><b>'+esc(it.nick)+'</b> <span class="'+badgeClass(it.rank)+'">'+esc(it.rank)+'</span>'
+            +(it.updatedAt?'<div class="muted">Actualizat: '+esc(it.updatedAt)+'</div>':'')
+            +'</div>'
+            +'<div class="row" style="margin-top:0">'
+            +'<button class="btn secBtn" data-edit-rank="'+esc(k)+'" type="button">Modifică</button>'
+            +'<button class="btn bad" data-del-rank="'+esc(k)+'" type="button">Scoate</button>'
+            +'</div>'
+            +'</div>';
         }).join("");
+
+        document.querySelectorAll("[data-edit-rank]").forEach(function(b){
+          b.onclick=function(){
+            var it=state.ranks[b.dataset.editRank];
+            if(!it)return;
+            $("nick").value=it.nick;
+            $("rank").value=it.rank;
+            document.querySelector('[data-t="mRanks"]').click();
+            $("msg").textContent="Editezi rank-ul pentru "+it.nick+".";
+          };
+        });
         document.querySelectorAll("[data-del-rank]").forEach(function(b){
           b.onclick=function(){
             var k=b.dataset.delRank;
             var old=state.ranks[k]?state.ranks[k].nick:k;
             delete state.ranks[k];
-            save();renderRanks();
+            save();renderAll();
             addLog("RANK","Scos rank pentru "+old);
-            $("msg").textContent="Rank scos.";
+            $("msg").textContent="Rank scos pentru "+old+".";
           };
         });
+      }
+
+      function renderRanksLink(){
+        var keys=Object.keys(state.ranks);
+        if(!keys.length){
+          $("rankLinkOut").style.display="none";
+          $("openSiteRow").style.display="none";
+          return;
+        }
         var url=makeShareUrl();
         $("rankLinkOut").textContent=url;
         $("rankLinkOut").style.display="block";
@@ -206,9 +288,16 @@
           b.onclick=function(){
             $("nick").value=b.dataset.pick;
             document.querySelector('[data-t="mRanks"]').click();
-            $("msg").textContent="Selectat "+b.dataset.pick+" în Ranks Set for Site.";
+            $("msg").textContent="Selectat "+b.dataset.pick+" în Setează Rank.";
           };
         });
+      }
+
+      function renderAll(){
+        renderWhoRanks();
+        renderRanksLink();
+        renderLogs();
+        renderMembers();
       }
 
       document.querySelectorAll("[data-t]").forEach(function(b){
@@ -218,17 +307,42 @@
         };
       });
 
+      $("whoSearch").oninput=renderWhoRanks;
+      $("whoFilterRank").onchange=renderWhoRanks;
+
+      $("impRanksBtn").onclick=function(){
+        try{
+          var p=JSON.parse($("impRanksIn").value);
+          if(!p||typeof p!=="object"||Array.isArray(p))throw new Error();
+          Object.keys(p).forEach(function(k){
+            var v=p[k];
+            if(typeof v==="string")state.ranks[k.toLowerCase()]={nick:k,rank:v};
+            else if(v&&v.rank)state.ranks[k.toLowerCase()]={nick:v.nick||k,rank:v.rank,updatedAt:v.updatedAt||""};
+          });
+          save();renderAll();
+          addLog("IMPORT","Importat lista ranks.json");
+          $("msg").textContent="Rank-urile au fost încărcate în lista Cine are Rank.";
+        }catch(e){$("msg").textContent="JSON invalid pentru ranks.json.";}
+      };
+
+      $("expWhoJson").onclick=function(){
+        var s=JSON.stringify(state.ranks,null,2);
+        $("impRanksIn").value=s;copy(s);
+        $("msg").textContent="ranks.json copiat în clipboard.";
+      };
+
       $("setRankBtn").onclick=function(){
         var nick=$("nick").value.trim(),rank=$("rank").value;
         if(nick.length<2){$("msg").textContent="Introdu nickname-ul membrului.";return;}
         state.siteUrl=($("siteUrl").value||state.siteUrl).trim();
         var k=nick.toLowerCase();
-        state.ranks[k]={nick:nick,rank:rank};
-        save();renderRanks();renderMembers();
+        var now=new Date().toLocaleString("ro-RO",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+        state.ranks[k]={nick:nick,rank:rank,updatedAt:now};
+        save();renderAll();
         var url=makeShareUrl();
         copy(url);
         addLog("RANK",nick+" -> "+rank);
-        $("msg").textContent="Setat "+rank+" pentru "+nick+". Link copiat.";
+        $("msg").textContent="Setat "+rank+" pentru "+nick+".";
       };
 
       $("copyRanksJson").onclick=function(){
@@ -239,7 +353,7 @@
       };
 
       $("clrRanksBtn").onclick=function(){
-        state.ranks={};save();renderRanks();renderMembers();
+        state.ranks={};save();renderAll();
         addLog("RANK","Șters toate rank-urile");
         $("msg").textContent="Rank-urile au fost șterse.";
       };
@@ -279,9 +393,7 @@
 
       load();
       $("siteUrl").value=state.siteUrl;
-      renderRanks();
-      renderLogs();
-      renderMembers();
+      renderAll();
     })();
   </script>
 </body>
