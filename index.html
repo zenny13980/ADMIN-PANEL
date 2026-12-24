@@ -1,96 +1,46 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAGUNA SMP</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:14px;background:#090d16;color:#f3f4f6;font-family:system-ui,-apple-system,Arial,sans-serif}
-.auth,.box{max-width:560px;margin:0 auto;background:#111827;border:1px solid #334155;border-radius:20px;padding:18px}
-.auth{max-width:430px;margin-top:26px}
-.box{display:none}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#090d16;color:#f3f4f6;font-family:system-ui,Arial,sans-serif}
+.auth,.box{max-width:560px;margin:0 auto;background:#111827;border:1px solid #334155;border-radius:20px;padding:18px}.auth{max-width:430px;margin-top:26px}.box{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;margin:-18px -18px 16px;background:#1e1f22;border-bottom:1px solid #3f4147;border-radius:20px 20px 0 0}
-.badge{padding:4px 9px;border-radius:999px;background:#5865f2;color:#fff;font-size:12px;font-weight:700}
-.exit{padding:6px 11px;border-radius:8px;border:1px solid #7f1d1d;background:#450a0a;color:#fff;font-weight:700;cursor:pointer}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{height:28px;border-radius:6px;border:1px solid #2b4a4d}
+.badge{padding:4px 9px;border-radius:999px;background:#5865f2;color:#fff;font-size:12px;font-weight:700}.exit{padding:6px 11px;border-radius:8px;border:1px solid #7f1d1d;background:#450a0a;color:#fff;font-weight:700;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.logo{height:28px;border-radius:6px;border:1px solid #2b4a4d}
 .btn{display:block;width:100%;margin:8px 0;padding:13px 16px;border-radius:14px;border:1px solid #475569;background:#1f2937;color:#fff;font-size:17px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
-.btn.blue{background:#2563eb;border-color:#93c5fd}
-.btn.dc{background:#5865f2;border-color:#fff}
-.btn.ig{background:#701a75;border-color:#f472b6}
-.btn.tt{background:#090a0f;border-color:#25f4ee;box-shadow:inset 2px 0 0 #fe2c55}
-.card,.panel,.step{margin:10px 0;padding:13px;border-radius:14px;background:#0f172a;border:1px solid #334155}
-.panel{display:none;border-color:#60a5fa}
-.panel.open{display:block}
-.ig-p{background:#1f1124;border-color:#f472b6}
-.tt-p{background:#090a0f;border-color:#25f4ee}
+.btn.blue{background:#2563eb;border-color:#93c5fd}.btn.dc{background:#5865f2;border-color:#fff}.btn.ig{background:#701a75;border-color:#f472b6}.btn.tt{background:#090a0f;border-color:#25f4ee;box-shadow:inset 2px 0 0 #fe2c55}
+.card,.panel,.step{margin:10px 0;padding:13px;border-radius:14px;background:#0f172a;border:1px solid #334155}.panel{display:none;border-color:#60a5fa}.panel.open{display:block}
+.ig-p{background:#1f1124;border-color:#f472b6}.tt-p{background:#090a0f;border-color:#25f4ee}
 .pill{display:inline-block;margin:6px 6px 0 0;padding:8px 13px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:13px}
-.pill.dark{background:#1e293b;border:1px solid #64748b}
-.pill.warn{background:#b45309}
-.lbl{display:block;margin:9px 0 4px;font-size:12px;font-weight:700;color:#cbd5e1;text-transform:uppercase}
-.inp,.sel{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#090d16;color:#fff;font-size:14px}
-.tabs{display:flex;gap:8px;margin-bottom:10px}
-.tab{flex:1;padding:9px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:700;cursor:pointer}
-.tab.active{background:#5865f2;border-color:#a5b4fc}
-.msg{margin-top:8px;font-size:13px;color:#93c5fd;min-height:16px}
-.ip-msg{margin-top:6px;font-size:13px;color:#fca5a5;font-weight:700}
-.notice{display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#2a1f0b;border:1px solid #f59e0b;color:#fde68a;font-weight:700}
-.notice.show{display:block}
-.adm-p{padding:0;overflow:hidden;background:#1e1f22;border:2px solid #5865f2}
-.dc-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;background:#2b2d31;border-bottom:1px solid #111214}
-.dc-tab{padding:7px 11px;border-radius:8px;border:0;background:transparent;color:#949ba4;font-weight:700;font-size:13px;cursor:pointer}
-.dc-tab.active{background:#5865f2;color:#fff}
-.dc-body{padding:12px;background:#313338}
-.dc-sec{display:none}.dc-sec.open{display:block}
-.dc-card{padding:12px;border-radius:10px;background:#2b2d31;border-left:4px solid #5865f2}
+.pill.dark{background:#1e293b;border:1px solid #64748b}.pill.warn{background:#b45309}
+.lbl{display:block;margin:9px 0 4px;font-size:12px;font-weight:700;color:#cbd5e1;text-transform:uppercase}.inp,.sel{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#090d16;color:#fff;font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tab{flex:1;padding:9px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:700;cursor:pointer}.tab.active{background:#5865f2;border-color:#a5b4fc}
+.msg{margin-top:8px;font-size:13px;color:#93c5fd;min-height:16px}.ip-msg{margin-top:6px;font-size:13px;color:#fca5a5;font-weight:700}
+.notice{display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#2a1f0b;border:1px solid #f59e0b;color:#fde68a;font-weight:700}.notice.show{display:block}
+.adm-p{padding:0;overflow:hidden;background:#1e1f22;border:2px solid #5865f2}.dc-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;background:#2b2d31;border-bottom:1px solid #111214}
+.dc-tab{padding:7px 11px;border-radius:8px;border:0;background:transparent;color:#949ba4;font-weight:700;font-size:13px;cursor:pointer}.dc-tab.active{background:#5865f2;color:#fff}
+.dc-body{padding:12px;background:#313338}.dc-sec{display:none}.dc-sec.open{display:block}.dc-card{padding:12px;border-radius:10px;background:#2b2d31;border-left:4px solid #5865f2}
 .chk{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;color:#e2e8f0;cursor:pointer}
 .rk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:10px;background:#111827;border:1px solid #334155;font-size:13px}
 pre{display:none;margin-top:8px;padding:10px;border-radius:8px;background:#111827;border:1px solid #475569;color:#fde68a;font-size:12px;white-space:pre-wrap}
 </style>
 </head>
 <body>
-
 <div id="authScreen" class="auth">
-  <div class="row">
-    <h1 style="margin:0;font-size:24px">LAGUNA SMP</h1>
-    <svg class="logo" viewBox="0 0 110 40"><rect width="110" height="40" rx="6" fill="#143235"/><text x="55" y="21" text-anchor="middle" fill="#e11d1d" font-family="Impact,sans-serif" font-size="16">LAGUNA</text><text x="55" y="35" text-anchor="middle" fill="#f8fafc" font-family="Impact,sans-serif" font-size="11">SMP</text></svg>
-  </div>
-  <div class="tabs">
-    <button id="tLogin" class="tab active" type="button">Login</button>
-    <button id="tReg" class="tab" type="button">Register</button>
-  </div>
-  <label class="lbl" for="accUser">Nickname</label>
-  <input id="accUser" class="inp" placeholder="Ex: ITZDAVID">
-  <label class="lbl" for="accPass">Parolă (min. 4)</label>
-  <input id="accPass" class="inp" type="password" placeholder="••••">
+  <div class="row"><h1 style="margin:0;font-size:24px">LAGUNA SMP</h1><svg class="logo" viewBox="0 0 110 40"><rect width="110" height="40" rx="6" fill="#143235"/><text x="55" y="21" text-anchor="middle" fill="#e11d1d" font-family="Impact,sans-serif" font-size="16">LAGUNA</text><text x="55" y="35" text-anchor="middle" fill="#f8fafc" font-family="Impact,sans-serif" font-size="11">SMP</text></svg></div>
+  <div class="tabs"><button id="tLogin" class="tab active" type="button">Login</button><button id="tReg" class="tab" type="button">Register</button></div>
+  <label class="lbl" for="accUser">Nickname</label><input id="accUser" class="inp" placeholder="Ex: ITZDAVID">
+  <label class="lbl" for="accPass">Parolă (min. 4)</label><input id="accPass" class="inp" type="password" placeholder="••••">
   <button id="accBtn" class="btn blue" type="button" style="text-align:center">Intră în cont</button>
   <div id="accMsg" class="msg"></div>
   <button id="openAdmAuth" class="btn blue" type="button">Admin Panel</button>
 </div>
-
 <div id="siteScreen" class="box">
-  <div class="top">
-    <b style="font-size:18px">LAGUNA SMP</b>
-    <div class="row">
-      <span id="topNick"></span>
-      <span id="topRole" class="badge">Member</span>
-      <button id="logoutBtn" class="exit" type="button">Ieși</button>
-    </div>
-  </div>
+  <div class="top"><b style="font-size:18px">LAGUNA SMP</b><div class="row"><span id="topNick"></span><span id="topRole" class="badge">Member</span><button id="logoutBtn" class="exit" type="button">Ieși</button></div></div>
   <div id="globalNotice" class="notice"></div>
-
-  <div class="card">
-    <div class="row" style="justify-content:space-between">
-      <div>
-        <div style="font-size:11px;color:#94a3b8">IP SERVER</div>
-        <b id="ipDisplay" style="font-family:monospace;color:#93c5fd">play.laguna-smp.ro</b>
-      </div>
-      <button id="copyIpBtn" class="pill" type="button" style="margin:0">Copiază IP</button>
-    </div>
-    <div id="ipMsg" class="ip-msg"></div>
-  </div>
-
+  <div class="card"><div class="row" style="justify-content:space-between"><div><div style="font-size:11px;color:#94a3b8">IP SERVER</div><b id="ipDisplay" style="font-family:monospace;color:#93c5fd">play.laguna-smp.ro</b></div><button id="copyIpBtn" class="pill" type="button" style="margin:0">Copiază IP</button></div><div id="ipMsg" class="ip-msg"></div></div>
   <button class="btn" type="button" data-panel="pWelcome">Welcome</button>
   <a class="btn dc" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord</a>
   <button class="btn ig" type="button" data-panel="pInstagram">Instagram</button>
@@ -99,229 +49,105 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:8px;background:#11182
   <button class="btn" type="button" data-panel="pRules">Reguli</button>
   <a class="btn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Support</a>
   <button id="openAdmSite" class="btn blue" type="button">Admin Panel</button>
-
   <div id="pWelcome" class="panel"><b>LAGUNA SMP</b><p style="margin:6px 0 0;line-height:1.5">Survival cu shop, arenă CPvP, efecte custom de mace, elytra trails și crate-uri.</p></div>
   <div id="pInstagram" class="panel ig-p"><b>Instagram @zenny._.133</b><br><a class="pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide</a><button class="pill dark" type="button" data-copy="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" data-target="igCopy">Copiază</button><div id="igCopy" class="msg"></div></div>
   <div id="pTikTok" class="panel tt-p"><b>TikTok @laguna.smp</b><br><a class="pill dark" href="https://www.tiktok.com/@laguna.smp" target="_blank" rel="noopener">Deschide</a><button class="pill dark" type="button" data-copy="https://www.tiktok.com/@laguna.smp" data-target="ttCopy">Copiază</button><div id="ttCopy" class="msg"></div></div>
-  <div id="pStore" class="panel">
-    <b>Ranks</b>
-    <div id="rankShop"></div>
-    <p style="margin:8px 0">Crate Keys, Cosmetice, Gems/Points/Money — de la 3.99 EUR.</p>
-    <div class="step">1. Alegi → 2. @zeeny._.13 → 3. Primești în joc</div>
-    <a class="pill" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
-    <button class="pill dark" type="button" data-copy="zeeny._.13" data-target="stCopy">Copiază nick</button>
-    <div id="stCopy" class="msg"></div>
-  </div>
+  <div id="pStore" class="panel"><b>Ranks</b><div id="rankShop"></div><p style="margin:8px 0">Crate Keys, Cosmetice, Gems/Points/Money — de la 3.99 EUR.</p><div class="step">1. Alegi → 2. @zeeny._.13 → 3. Primești în joc</div><a class="pill" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a><button class="pill dark" type="button" data-copy="zeeny._.13" data-target="stCopy">Copiază nick</button><div id="stCopy" class="msg"></div></div>
   <div id="pRules" class="panel"><b>Reguli</b><p style="margin:6px 0 0;color:#cbd5e1">Fără hack-uri, auto-clicker, exploit-uri sau scam. Respectă staff-ul.</p></div>
-
   <div id="pAdmin" class="panel adm-p">
     <div class="dc-tabs">
-      <button class="dc-tab active" type="button" data-dctab="dcSrv"># server</button>
-      <button class="dc-tab" type="button" data-dctab="dcRk"># ranks</button>
-      <button class="dc-tab" type="button" data-dctab="dcMod"># moderare</button>
-      <button class="dc-tab" type="button" data-dctab="dcChk"># checklist</button>
-      <button class="dc-tab" type="button" data-dctab="dcLog"># loguri</button>
+      <button class="dc-tab active" type="button" data-dctab="dcSrv"># server</button><button class="dc-tab" type="button" data-dctab="dcRk"># ranks</button><button class="dc-tab" type="button" data-dctab="dcMod"># moderare</button><button class="dc-tab" type="button" data-dctab="dcChk"># checklist</button><button class="dc-tab" type="button" data-dctab="dcLog"># loguri</button>
     </div>
     <div class="dc-body">
-      <div id="dcSrv" class="dc-sec open">
-        <div class="dc-card">
-          <label class="lbl" for="admStatus">Status Server</label>
-          <select id="admStatus" class="sel"><option value="not_ready">Nu e gata server încă.</option><option value="maintenance">Mentenanță</option><option value="online">Online</option></select>
-          <label class="lbl" for="admIp">IP Server</label>
-          <input id="admIp" class="inp" value="play.laguna-smp.ro">
-          <label class="lbl" for="admNotice">Anunț Global</label>
-          <input id="admNotice" class="inp" placeholder="Ex: Event CPvP">
-          <button id="saveCfgBtn" class="pill warn" type="button">Salvează</button>
-          <button id="clearNoticeBtn" class="pill dark" type="button">Șterge anunț</button>
-        </div>
-      </div>
-      <div id="dcRk" class="dc-sec">
-        <div class="dc-card">
-          <label class="lbl" for="rkNick">Setează Rank Jucător</label>
-          <input id="rkNick" class="inp" placeholder="Nick jucător">
-          <select id="rkSel" class="sel" style="margin-top:6px"><option>Member</option><option>Willow</option><option>Infernal</option><option>Immortal</option><option>Helper</option><option>Admin</option><option>Owner</option></select>
-          <button id="setRankBtn" class="pill" type="button">Aplică &amp; Copiază LP</button>
-          <pre id="rkOut"></pre>
-        </div>
-      </div>
-      <div id="dcMod" class="dc-sec">
-        <div class="dc-card">
-          <label class="lbl" for="modNick">Sancțiune Staff</label>
-          <input id="modNick" class="inp" placeholder="Nick jucător">
-          <select id="modType" class="sel" style="margin-top:6px"><option>WARN</option><option>MUTE</option><option>KICK</option><option>BAN</option></select>
-          <input id="modReason" class="inp" style="margin-top:6px" placeholder="Motiv / durată">
-          <button id="makeCmdBtn" class="pill" type="button">Generează &amp; Copiază</button>
-          <pre id="cmdOut"></pre>
-        </div>
-      </div>
-      <div id="dcChk" class="dc-sec">
-        <div class="dc-card">
-          <label class="lbl" for="chkNick">Checklist Control</label>
-          <input id="chkNick" class="inp" placeholder="Nick jucător">
-          <select id="chkType" class="sel" style="margin-top:6px"><option value="ss">Control hack / SS</option><option value="store">Livrare Store</option><option value="trade">Trading / Scam</option><option value="wipe">Mentenanță / Wipe</option></select>
-          <label class="chk"><input id="c1" type="checkbox"> Dovadă / clip verificat</label>
-          <label class="chk"><input id="c2" type="checkbox"> UUID / IP / istoric ok</label>
-          <label class="chk"><input id="c3" type="checkbox"> Confirmare owner / staff</label>
-          <button id="makeChkBtn" class="pill dark" type="button">Copiază raport</button>
-          <pre id="chkOut"></pre>
-        </div>
-      </div>
-      <div id="dcLog" class="dc-sec">
-        <div class="dc-card">
-          <div id="userList" class="msg" style="margin:0 0 6px"></div>
-          <button id="expBtn" class="pill dark" type="button">Export JSON</button>
-          <button id="clrLogBtn" class="pill dark" type="button">Șterge log</button>
-          <pre id="expOut"></pre>
-          <pre id="logOut" style="display:block"></pre>
-        </div>
-      </div>
+      <div id="dcSrv" class="dc-sec open"><div class="dc-card">
+        <label class="lbl" for="admStatus">Status Server</label><select id="admStatus" class="sel"><option value="not_ready">Nu e gata server încă.</option><option value="maintenance">Mentenanță</option><option value="online">Online</option></select>
+        <label class="lbl" for="admIp">IP Server</label><input id="admIp" class="inp" value="play.laguna-smp.ro">
+        <label class="lbl" for="admNotice">Anunț Global</label><input id="admNotice" class="inp" placeholder="Ex: Event CPvP">
+        <button id="saveCfgBtn" class="pill warn" type="button">Salvează</button><button id="clearNoticeBtn" class="pill dark" type="button">Șterge anunț</button>
+      </div></div>
+      <div id="dcRk" class="dc-sec"><div class="dc-card">
+        <label class="lbl" for="rkNick">Setează Rank Jucător</label><input id="rkNick" class="inp" placeholder="Nick jucător">
+        <select id="rkSel" class="sel" style="margin-top:6px"><option>Member</option><option>Willow</option><option>Infernal</option><option>Immortal</option><option>Helper</option><option>Admin</option><option>Owner</option></select>
+        <button id="setRankBtn" class="pill" type="button">Aplică &amp; Copiază LP</button><pre id="rkOut"></pre>
+      </div></div>
+      <div id="dcMod" class="dc-sec"><div class="dc-card">
+        <label class="lbl" for="modNick">Sancțiune Staff</label><input id="modNick" class="inp" placeholder="Nick jucător">
+        <select id="modType" class="sel" style="margin-top:6px"><option>WARN</option><option>MUTE</option><option>KICK</option><option>BAN</option></select>
+        <input id="modReason" class="inp" style="margin-top:6px" placeholder="Motiv / durată">
+        <button id="makeCmdBtn" class="pill" type="button">Generează &amp; Copiază</button><pre id="cmdOut"></pre>
+      </div></div>
+      <div id="dcChk" class="dc-sec"><div class="dc-card">
+        <label class="lbl" for="chkNick">Checklist Control</label><input id="chkNick" class="inp" placeholder="Nick jucător">
+        <select id="chkType" class="sel" style="margin-top:6px"><option value="ss">Control hack / SS</option><option value="store">Livrare Store</option><option value="trade">Trading / Scam</option><option value="wipe">Mentenanță / Wipe</option></select>
+        <label class="chk"><input id="c1" type="checkbox"> Dovadă / clip verificat</label><label class="chk"><input id="c2" type="checkbox"> UUID / IP / istoric ok</label><label class="chk"><input id="c3" type="checkbox"> Confirmare owner / staff</label>
+        <button id="makeChkBtn" class="pill dark" type="button">Copiază raport</button><pre id="chkOut"></pre>
+      </div></div>
+      <div id="dcLog" class="dc-sec"><div class="dc-card">
+        <div id="userList" class="msg" style="margin:0 0 6px"></div>
+        <button id="expBtn" class="pill dark" type="button">Export JSON</button><button id="clrLogBtn" class="pill dark" type="button">Șterge log</button>
+        <pre id="expOut"></pre><pre id="logOut" style="display:block"></pre>
+      </div></div>
       <div id="admMsg" class="msg"></div>
     </div>
   </div>
 </div>
-
 <script>
 (function(){
   var RANKS=[{name:"Member",price:"Gratuit"},{name:"Willow",price:"4.99 EUR"},{name:"Infernal",price:"9.99 EUR"},{name:"Immortal",price:"19.99 EUR"}];
-  var state={mode:"login",users:{},ranks:{},currentUser:"",cfg:{status:"not_ready",ip:"play.laguna-smp.ro",notice:""},logs:[]};
-  var $=function(id){return document.getElementById(id);};
-
-  function readStore(){
-    try{
-      var raw=sessionStorage.getItem("laguna_v4");
-      if(raw){var d=JSON.parse(raw);if(d&&typeof d==="object")state=Object.assign(state,d);}
-    }catch(e){}
-  }
-  function writeStore(){
-    try{sessionStorage.setItem("laguna_v4",JSON.stringify(state));}catch(e){}
-  }
-  function copyText(txt,targetId){
-    var el=$(targetId);
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){if(el)el.textContent="Copiat: "+txt;},function(){if(el)el.textContent=txt;});
-    }else if(el){el.textContent=txt;}
-  }
-  function addLog(t){
-    var tm=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});
-    state.logs.push("["+tm+"] "+t);
-    state.logs=state.logs.slice(-15);
-    writeStore();renderLogs();
-  }
-  function renderLogs(){
-    var o=$("logOut");
-    if(o)o.textContent=state.logs.length?"AUDIT LOG:\n"+state.logs.join("\n"):"AUDIT LOG: gol";
-  }
+  var state={mode:"login",users:{},ranks:{},currentUser:"",cfg:{status:"not_ready",ip:"play.laguna-smp.ro",notice:""},logs:[]},skipHashOnce=false,$=function(id){return document.getElementById(id);};
+  function readStore(){try{var raw=sessionStorage.getItem("laguna_v4");if(raw){var d=JSON.parse(raw);if(d&&typeof d==="object")state=Object.assign(state,d);}}catch(e){}}
+  function writeStore(){try{sessionStorage.setItem("laguna_v4",JSON.stringify(state));}catch(e){}}
+  function copyText(txt,targetId){var el=$(targetId);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){if(el)el.textContent="Copiat: "+txt;},function(){if(el)el.textContent=txt;});else if(el)el.textContent=txt;}
+  function addLog(t){var tm=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});state.logs.push("["+tm+"] "+t);state.logs=state.logs.slice(-15);writeStore();renderLogs();}
+  function renderLogs(){var o=$("logOut");if(o)o.textContent=state.logs.length?"AUDIT LOG:\n"+state.logs.join("\n"):"AUDIT LOG: gol";}
   function getRank(nick){return (nick&&state.ranks[nick.toLowerCase()])||"Member";}
   function renderRanks(){
-    var box=$("rankShop");if(!box)return;
-    var cur=getRank(state.currentUser);
-    box.innerHTML="";
+    var box=$("rankShop");if(!box)return;var cur=getRank(state.currentUser);box.innerHTML="";
     RANKS.forEach(function(r){
       var row=document.createElement("div");row.className="rk-row";
-      var left=document.createElement("div");left.innerHTML="<b>"+r.name+"</b> <span style='color:#94a3b8'>("+r.price+")</span>";
+      row.innerHTML="<div><b>"+r.name+"</b> <span style='color:#94a3b8'>("+r.price+")</span></div>";
       var b=document.createElement("button");b.type="button";b.className="pill "+(cur===r.name?"warn":"dark");b.style.margin="0";b.textContent=cur===r.name?"Activ":"Selectează";
-      b.onclick=function(){
-        if(!state.currentUser)return;
-        state.ranks[state.currentUser.toLowerCase()]=r.name;
-        writeStore();renderRanks();renderView();
-        if($("stCopy"))$("stCopy").textContent="Rank activ: "+r.name;
-      };
-      row.appendChild(left);row.appendChild(b);box.appendChild(row);
+      b.onclick=function(){if(!state.currentUser)return;state.ranks[state.currentUser.toLowerCase()]=r.name;writeStore();renderRanks();renderView();if($("stCopy"))$("stCopy").textContent="Rank activ: "+r.name;};
+      row.appendChild(b);box.appendChild(row);
     });
   }
-  function openPanel(id){
-    ["pWelcome","pInstagram","pTikTok","pStore","pRules","pAdmin"].forEach(function(x){
-      var el=$(x);if(el)el.classList.toggle("open",x===id);
-    });
-    if($("topRole"))$("topRole").textContent=(location.hash==="#admin")?"Admin":getRank(state.currentUser);
+  function selectDcTab(id){document.querySelectorAll("[data-dctab]").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-dctab")===id);});document.querySelectorAll(".dc-sec").forEach(function(s){s.classList.toggle("open",s.id===id);});}
+  function openPanel(id){["pWelcome","pInstagram","pTikTok","pStore","pRules","pAdmin"].forEach(function(x){var el=$(x);if(el)el.classList.toggle("open",x===id);});if($("topRole"))$("topRole").textContent=(id==="pAdmin"||location.hash==="#admin")?"Admin":getRank(state.currentUser);}
+  function openAdminPanel(){
+    if(!state.currentUser)state.currentUser="Admin";writeStore();skipHashOnce=true;
+    if(location.hash!=="#admin")location.hash="#admin";renderView();selectDcTab("dcSrv");openPanel("pAdmin");
+    var p=$("pAdmin");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"});
   }
   function renderView(){
-    var isAdm=location.hash==="#admin";
-    var showSite=!!(state.currentUser||isAdm);
-    $("authScreen").style.display=showSite?"none":"block";
-    $("siteScreen").style.display=showSite?"block":"none";
-    if(!showSite)return;
-    $("topNick").textContent=state.currentUser||"Admin";
-    $("ipDisplay").textContent=state.cfg.ip;
-    $("admStatus").value=state.cfg.status;
-    $("admIp").value=state.cfg.ip;
-    $("admNotice").value=state.cfg.notice;
-    $("globalNotice").textContent=state.cfg.notice?"ANUNȚ: "+state.cfg.notice:"";
-    $("globalNotice").classList.toggle("show",!!state.cfg.notice);
-    var ks=Object.keys(state.users);
-    $("userList").textContent="Conturi sesiune ("+ks.length+")"+(ks.length?": "+ks.join(", "):"");
-    renderRanks();renderLogs();
-    if(isAdm)openPanel("pAdmin");
-    else $("topRole").textContent=getRank(state.currentUser);
+    var isAdm=location.hash==="#admin",showSite=!!(state.currentUser||isAdm);
+    $("authScreen").style.display=showSite?"none":"block";$("siteScreen").style.display=showSite?"block":"none";if(!showSite)return;
+    $("topNick").textContent=state.currentUser||"Admin";$("ipDisplay").textContent=state.cfg.ip;$("admStatus").value=state.cfg.status;$("admIp").value=state.cfg.ip;$("admNotice").value=state.cfg.notice;
+    $("globalNotice").textContent=state.cfg.notice?"ANUNȚ: "+state.cfg.notice:"";$("globalNotice").classList.toggle("show",!!state.cfg.notice);
+    var ks=Object.keys(state.users);$("userList").textContent="Conturi sesiune ("+ks.length+")"+(ks.length?": "+ks.join(", "):"");
+    renderRanks();renderLogs();if(isAdm){selectDcTab("dcSrv");openPanel("pAdmin");}else $("topRole").textContent=getRank(state.currentUser);
   }
-
   $("tLogin").onclick=function(){state.mode="login";$("tLogin").classList.add("active");$("tReg").classList.remove("active");$("accBtn").textContent="Intră în cont";$("accMsg").textContent="";};
   $("tReg").onclick=function(){state.mode="reg";$("tReg").classList.add("active");$("tLogin").classList.remove("active");$("accBtn").textContent="Creează cont";$("accMsg").textContent="";};
   $("accBtn").onclick=function(){
     var raw=$("accUser").value.trim(),k=raw.toLowerCase(),p=$("accPass").value;
     if(k.length<2||p.length<4){$("accMsg").textContent="User min 2, parolă min 4.";return;}
     if(state.mode==="login"&&state.users[k]&&state.users[k]!==p){$("accMsg").textContent="Parolă greșită.";return;}
-    state.users[k]=p;if(!state.ranks[k])state.ranks[k]="Member";state.currentUser=raw;
-    $("accPass").value="";writeStore();renderView();
+    state.users[k]=p;if(!state.ranks[k])state.ranks[k]="Member";state.currentUser=raw;$("accPass").value="";writeStore();renderView();
   };
-  $("logoutBtn").onclick=function(){
-    state.currentUser="";
-    if(location.hash==="#admin"){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}}
-    writeStore();renderView();
-  };
-  $("openAdmAuth").onclick=function(){if(!state.currentUser)state.currentUser="Admin";location.hash="#admin";writeStore();renderView();openPanel("pAdmin");};
-  $("openAdmSite").onclick=function(){location.hash="#admin";renderView();openPanel("pAdmin");};
-  $("copyIpBtn").onclick=function(){
-    if(state.cfg.status==="online")copyText(state.cfg.ip,"ipMsg");
-    else $("ipMsg").textContent=state.cfg.status==="maintenance"?"Server în mentenanță.":"Nu e gata server încă.";
-  };
-
-  document.querySelectorAll("[data-panel]").forEach(function(b){
-    b.onclick=function(){var id=b.getAttribute("data-panel"),el=$(id);openPanel(el&&el.classList.contains("open")?"":id);};
-  });
-  document.querySelectorAll("[data-copy]").forEach(function(b){
-    b.onclick=function(){copyText(b.getAttribute("data-copy"),b.getAttribute("data-target"));};
-  });
-  document.querySelectorAll("[data-dctab]").forEach(function(b){
-    b.onclick=function(){
-      var id=b.getAttribute("data-dctab");
-      document.querySelectorAll("[data-dctab]").forEach(function(x){x.classList.toggle("active",x===b);});
-      document.querySelectorAll(".dc-sec").forEach(function(s){s.classList.toggle("open",s.id===id);});
-    };
-  });
-
-  $("saveCfgBtn").onclick=function(){
-    state.cfg={status:$("admStatus").value,ip:($("admIp").value||"play.laguna-smp.ro").trim(),notice:($("admNotice").value||"").trim()};
-    writeStore();addLog("Cfg -> "+state.cfg.status);$("admMsg").textContent="Salvat.";renderView();
-  };
+  $("logoutBtn").onclick=function(){state.currentUser="";if(location.hash==="#admin"){skipHashOnce=true;try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}}writeStore();renderView();};
+  $("openAdmAuth").onclick=openAdminPanel;$("openAdmSite").onclick=openAdminPanel;
+  $("copyIpBtn").onclick=function(){if(state.cfg.status==="online")copyText(state.cfg.ip,"ipMsg");else $("ipMsg").textContent=state.cfg.status==="maintenance"?"Server în mentenanță.":"Nu e gata server încă.";};
+  document.querySelectorAll("[data-panel]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-panel"),el=$(id);openPanel(el&&el.classList.contains("open")?"":id);};});
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){copyText(b.getAttribute("data-copy"),b.getAttribute("data-target"));};});
+  document.querySelectorAll("[data-dctab]").forEach(function(b){b.onclick=function(){selectDcTab(b.getAttribute("data-dctab"));};});
+  $("saveCfgBtn").onclick=function(){state.cfg={status:$("admStatus").value,ip:($("admIp").value||"play.laguna-smp.ro").trim(),notice:($("admNotice").value||"").trim()};writeStore();addLog("Cfg -> "+state.cfg.status);$("admMsg").textContent="Salvat.";renderView();};
   $("clearNoticeBtn").onclick=function(){$("admNotice").value="";$("saveCfgBtn").click();};
-  $("setRankBtn").onclick=function(){
-    var n=$("rkNick").value.trim();if(!n){$("admMsg").textContent="Introdu nick.";return;}
-    var r=$("rkSel").value;state.ranks[n.toLowerCase()]=r;writeStore();
-    var cmd="/lp user "+n+" parent set "+r.toLowerCase();
-    $("rkOut").textContent=cmd;$("rkOut").style.display="block";
-    addLog("Rank "+n+" -> "+r);copyText(cmd,"admMsg");renderRanks();
-  };
-  $("makeCmdBtn").onclick=function(){
-    var n=$("modNick").value.trim();if(!n){$("admMsg").textContent="Introdu nick.";return;}
-    var cmd="/"+$("modType").value.toLowerCase()+" "+n+" "+($("modReason").value||"Regulament").trim();
-    $("cmdOut").textContent=cmd;$("cmdOut").style.display="block";
-    addLog(cmd);copyText(cmd,"admMsg");
-  };
-  $("makeChkBtn").onclick=function(){
-    var n=($("chkNick").value||"jucător").trim(),lbl=$("chkType").options[$("chkType").selectedIndex].text;
-    var done=[$("c1").checked?"dovadă":"-",$("c2").checked?"istoric":"-",$("c3").checked?"confirmare":"-"].join("/");
-    var txt="["+lbl+"] "+n+" -> "+done;
-    $("chkOut").textContent=txt;$("chkOut").style.display="block";
-    addLog(txt);copyText(txt,"admMsg");
-  };
-  $("expBtn").onclick=function(){
-    var s=JSON.stringify({cfg:state.cfg,ranks:state.ranks,logs:state.logs},null,2);
-    $("expOut").textContent=s;$("expOut").style.display="block";copyText(s,"admMsg");
-  };
+  $("setRankBtn").onclick=function(){var n=$("rkNick").value.trim();if(!n){$("admMsg").textContent="Introdu nick.";return;}var r=$("rkSel").value;state.ranks[n.toLowerCase()]=r;writeStore();var cmd="/lp user "+n+" parent set "+r.toLowerCase();$("rkOut").textContent=cmd;$("rkOut").style.display="block";addLog("Rank "+n+" -> "+r);copyText(cmd,"admMsg");renderRanks();};
+  $("makeCmdBtn").onclick=function(){var n=$("modNick").value.trim();if(!n){$("admMsg").textContent="Introdu nick.";return;}var cmd="/"+$("modType").value.toLowerCase()+" "+n+" "+($("modReason").value||"Regulament").trim();$("cmdOut").textContent=cmd;$("cmdOut").style.display="block";addLog(cmd);copyText(cmd,"admMsg");};
+  $("makeChkBtn").onclick=function(){var n=($("chkNick").value||"jucător").trim(),lbl=$("chkType").options[$("chkType").selectedIndex].text,done=[$("c1").checked?"dovadă":"-",$("c2").checked?"istoric":"-",$("c3").checked?"confirmare":"-"].join("/");var txt="["+lbl+"] "+n+" -> "+done;$("chkOut").textContent=txt;$("chkOut").style.display="block";addLog(txt);copyText(txt,"admMsg");};
+  $("expBtn").onclick=function(){var s=JSON.stringify({cfg:state.cfg,ranks:state.ranks,logs:state.logs},null,2);$("expOut").textContent=s;$("expOut").style.display="block";copyText(s,"admMsg");};
   $("clrLogBtn").onclick=function(){state.logs=[];writeStore();renderLogs();$("admMsg").textContent="Log șters.";};
-
-  window.addEventListener("hashchange",renderView);
+  window.addEventListener("hashchange",function(){if(skipHashOnce){skipHashOnce=false;return;}renderView();});
   readStore();renderView();
 })();
 </script>
