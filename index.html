@@ -47,7 +47,6 @@ body{margin:0;padding:14px;background:#090d16;color:#f3f4f6;font-family:system-u
 .chk{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;color:#e2e8f0;cursor:pointer}
 .rk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:10px;background:#111827;border:1px solid #334155;font-size:13px}
 pre{display:none;margin-top:8px;padding:10px;border-radius:8px;background:#111827;border:1px solid #475569;color:#fde68a;font-size:12px;white-space:pre-wrap}
-.foot-link{display:inline-block;margin-top:10px;font-size:12px;color:#fbbf24;text-decoration:none}
 </style>
 </head>
 <body>
@@ -67,7 +66,7 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:8px;background:#11182
   <input id="accPass" class="inp" type="password" placeholder="••••">
   <button id="accBtn" class="btn blue" type="button" style="text-align:center">Intră în cont</button>
   <div id="accMsg" class="msg"></div>
-  <a id="openAdmAuth" class="foot-link" href="#admin">Admin (#admin)</a>
+  <button id="openAdmAuth" class="btn blue" type="button">Admin Panel</button>
 </div>
 
 <div id="siteScreen" class="box">
@@ -99,6 +98,7 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:8px;background:#11182
   <button class="btn blue" type="button" data-panel="pStore">Store &amp; Ranks</button>
   <button class="btn" type="button" data-panel="pRules">Reguli</button>
   <a class="btn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Support</a>
+  <button id="openAdmSite" class="btn blue" type="button">Admin Panel</button>
 
   <div id="pWelcome" class="panel"><b>LAGUNA SMP</b><p style="margin:6px 0 0;line-height:1.5">Survival cu shop, arenă CPvP, efecte custom de mace, elytra trails și crate-uri.</p></div>
   <div id="pInstagram" class="panel ig-p"><b>Instagram @zenny._.133</b><br><a class="pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide</a><button class="pill dark" type="button" data-copy="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" data-target="igCopy">Copiază</button><div id="igCopy" class="msg"></div></div>
@@ -178,7 +178,6 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:8px;background:#11182
       <div id="admMsg" class="msg"></div>
     </div>
   </div>
-  <a id="openAdmSite" class="foot-link" href="#admin">Admin (#admin)</a>
 </div>
 
 <script>
@@ -270,8 +269,8 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:8px;background:#11182
     if(location.hash==="#admin"){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}}
     writeStore();renderView();
   };
-  $("openAdmAuth").onclick=function(e){e.preventDefault();if(!state.currentUser)state.currentUser="Admin";location.hash="#admin";writeStore();renderView();openPanel("pAdmin");};
-  $("openAdmSite").onclick=function(e){e.preventDefault();location.hash="#admin";renderView();openPanel("pAdmin");};
+  $("openAdmAuth").onclick=function(){if(!state.currentUser)state.currentUser="Admin";location.hash="#admin";writeStore();renderView();openPanel("pAdmin");};
+  $("openAdmSite").onclick=function(){location.hash="#admin";renderView();openPanel("pAdmin");};
   $("copyIpBtn").onclick=function(){
     if(state.cfg.status==="online")copyText(state.cfg.ip,"ipMsg");
     else $("ipMsg").textContent=state.cfg.status==="maintenance"?"Server în mentenanță.":"Nu e gata server încă.";
