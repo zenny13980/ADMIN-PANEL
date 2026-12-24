@@ -42,42 +42,42 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:6px;background:#1e1f2
 <body>
 <div id="authScreen" class="auth">
   <div class="row"><h1 style="margin:0;font-size:24px">LAGUNA SMP</h1><svg class="logo" viewBox="0 0 110 40"><rect width="110" height="40" rx="6" fill="#143235"/><text x="55" y="21" text-anchor="middle" fill="#e11d1d" font-family="Impact,sans-serif" font-size="16">LAGUNA</text><text x="55" y="35" text-anchor="middle" fill="#f8fafc" font-family="Impact,sans-serif" font-size="11">SMP</text></svg></div>
-  <div class="tabs"><button id="tLogin" class="tab active" onclick="setMode('login')">Login</button><button id="tReg" class="tab" onclick="setMode('reg')">Register</button></div>
+  <div class="tabs"><button id="tLogin" class="tab active" type="button" onclick="setMode('login')">Login</button><button id="tReg" class="tab" type="button" onclick="setMode('reg')">Register</button></div>
   <label class="lbl" for="accUser">Nickname</label><input id="accUser" class="inp" placeholder="Ex: ITZDAVID">
   <label class="lbl" for="accPass">Parolă (min. 4)</label><input id="accPass" class="inp" type="password" placeholder="••••">
-  <button id="accBtn" class="btn blue" style="text-align:center" onclick="authSubmit()">Intră în cont</button>
+  <button id="accBtn" class="btn blue" type="button" style="text-align:center" onclick="authSubmit()">Intră în cont</button>
   <div id="accMsg" class="msg"></div>
   <a class="foot-link" href="#admin" onclick="openAdminDirect(event)">Admin (#admin)</a>
 </div>
 
 <div id="siteScreen" class="box">
-  <div class="top"><b style="font-size:19px">LAGUNA SMP</b><div class="row"><span id="topNick"></span><span id="topRole" class="badge">Member</span><button class="exit" onclick="logout()">Ieși</button></div></div>
+  <div class="top"><b style="font-size:19px">LAGUNA SMP</b><div class="row"><span id="topNick"></span><span id="topRole" class="badge">Member</span><button class="exit" type="button" onclick="logout()">Ieși</button></div></div>
   <div id="globalNotice" class="notice"></div>
   <div class="row"><h1 style="margin:0;font-size:28px">LAGUNA SITE</h1><svg class="logo" viewBox="0 0 110 40"><rect width="110" height="40" rx="6" fill="#143235"/><text x="55" y="21" text-anchor="middle" fill="#e11d1d" font-family="Impact,sans-serif" font-size="16">LAGUNA</text><text x="55" y="35" text-anchor="middle" fill="#f8fafc" font-family="Impact,sans-serif" font-size="11">SMP</text></svg></div>
 
   <div class="card">
-    <div class="row" style="justify-content:space-between"><div><div style="font-size:11px;color:#94a3b8">IP SERVER</div><b id="ipDisplay" style="font-family:monospace;color:#93c5fd">play.laguna-smp.ro</b></div><button class="pill" style="margin:0" onclick="copyIp()">Copiază IP</button></div>
+    <div class="row" style="justify-content:space-between"><div><div style="font-size:11px;color:#94a3b8">IP SERVER</div><b id="ipDisplay" style="font-family:monospace;color:#93c5fd">play.laguna-smp.ro</b></div><button class="pill" type="button" style="margin:0" onclick="copyIp()">Copiază IP</button></div>
     <div id="ipMsg" class="ip-msg"></div>
   </div>
 
-  <button class="btn" onclick="togglePanel('pWelcome')">Welcome</button>
+  <button class="btn" type="button" onclick="togglePanel('pWelcome')">Welcome</button>
   <a class="btn dc" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord</a>
-  <button class="btn ig" onclick="togglePanel('pInstagram')">Instagram</button>
-  <button class="btn tt" onclick="togglePanel('pTikTok')">TikTok</button>
-  <button class="btn blue" onclick="togglePanel('pStore')">Store &amp; Ranks</button>
-  <button class="btn" onclick="togglePanel('pRules')">Reguli</button>
+  <button class="btn ig" type="button" onclick="togglePanel('pInstagram')">Instagram</button>
+  <button class="btn tt" type="button" onclick="togglePanel('pTikTok')">TikTok</button>
+  <button class="btn blue" type="button" onclick="togglePanel('pStore')">Store &amp; Ranks</button>
+  <button class="btn" type="button" onclick="togglePanel('pRules')">Reguli</button>
   <a class="btn" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">Support</a>
 
   <div id="pWelcome" class="panel"><b>LAGUNA SMP</b><p style="margin:6px 0 0;line-height:1.5">Survival cu shop, arenă CPvP, efecte custom de mace, elytra trails și crate-uri.</p></div>
-  <div id="pInstagram" class="panel ig-p"><b>Instagram @zenny._.133</b><br><a class="pill ig-pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide</a><button class="pill dark" onclick="copyText('https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk','igCopy')">Copiază</button><div id="igCopy" class="msg"></div></div>
-  <div id="pTikTok" class="panel tt-p"><b>TikTok @laguna.smp</b><br><a class="pill tt-pill" href="https://www.tiktok.com/@laguna.smp" target="_blank" rel="noopener">Deschide</a><button class="pill dark" onclick="copyText('https://www.tiktok.com/@laguna.smp','ttCopy')">Copiază</button><div id="ttCopy" class="msg"></div></div>
+  <div id="pInstagram" class="panel ig-p"><b>Instagram @zenny._.133</b><br><a class="pill ig-pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide</a><button class="pill dark" type="button" onclick="copyText('https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk','igCopy')">Copiază</button><div id="igCopy" class="msg"></div></div>
+  <div id="pTikTok" class="panel tt-p"><b>TikTok @laguna.smp</b><br><a class="pill tt-pill" href="https://www.tiktok.com/@laguna.smp" target="_blank" rel="noopener">Deschide</a><button class="pill dark" type="button" onclick="copyText('https://www.tiktok.com/@laguna.smp','ttCopy')">Copiază</button><div id="ttCopy" class="msg"></div></div>
   <div id="pStore" class="panel">
     <b>Ranks</b>
     <div id="rankShop"></div>
     <p style="margin:8px 0">Crate Keys, Cosmetice, Gems/Points/Money — de la 3.99 EUR.</p>
     <div class="step">1. Alegi → 2. @zeeny._.13 → 3. Primești în joc</div>
     <a class="pill" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
-    <button class="pill dark" onclick="copyText('zeeny._.13','stCopy')">Copiază nick</button>
+    <button class="pill dark" type="button" onclick="copyText('zeeny._.13','stCopy')">Copiază nick</button>
     <div id="stCopy" class="msg"></div>
   </div>
   <div id="pRules" class="panel"><b>Reguli</b><p style="margin:6px 0 0;color:#cbd5e1">Fără hack-uri, auto-clicker, exploit-uri sau scam. Respectă staff-ul.</p></div>
@@ -88,11 +88,11 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:6px;background:#1e1f2
       <span class="badge" style="background:#5865f2;border-color:#949cf7">DISCORD UI</span>
     </div>
     <div class="dc-tabs">
-      <button id="tabSrv" class="dc-tab active" onclick="openDcTab('dcSrv')"># server</button>
-      <button id="tabRk" class="dc-tab" onclick="openDcTab('dcRk')"># ranks</button>
-      <button id="tabMod" class="dc-tab" onclick="openDcTab('dcMod')"># moderare</button>
-      <button id="tabChk" class="dc-tab" onclick="openDcTab('dcChk')"># checklist</button>
-      <button id="tabLog" class="dc-tab" onclick="openDcTab('dcLog')"># loguri</button>
+      <button id="tabSrv" class="dc-tab active" type="button" onclick="openDcTab('dcSrv')"># server</button>
+      <button id="tabRk" class="dc-tab" type="button" onclick="openDcTab('dcRk')"># ranks</button>
+      <button id="tabMod" class="dc-tab" type="button" onclick="openDcTab('dcMod')"># moderare</button>
+      <button id="tabChk" class="dc-tab" type="button" onclick="openDcTab('dcChk')"># checklist</button>
+      <button id="tabLog" class="dc-tab" type="button" onclick="openDcTab('dcLog')"># loguri</button>
     </div>
     <div class="dc-body">
       <div id="dcSrv" class="dc-sec open">
@@ -100,14 +100,14 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:6px;background:#1e1f2
           <label class="lbl" for="admStatus">Status Server</label><select id="admStatus" class="sel" onchange="saveCfg()"><option value="not_ready">Nu e gata server încă.</option><option value="maintenance">Mentenanță</option><option value="online">Online</option></select>
           <label class="lbl" for="admIp">IP Server</label><input id="admIp" class="inp" value="play.laguna-smp.ro" onchange="saveCfg()">
           <label class="lbl" for="admNotice">Anunț Global</label><input id="admNotice" class="inp" placeholder="Ex: Event CPvP">
-          <button class="dc-btn warn" onclick="saveCfg()">Salvează</button><button class="dc-btn sec" onclick="clearNotice()">Șterge anunț</button><button class="dc-btn" onclick="copyText(location.href.split('#')[0]+'#admin','admMsg')">Copiază #admin</button>
+          <button class="dc-btn warn" type="button" onclick="saveCfg()">Salvează</button><button class="dc-btn sec" type="button" onclick="clearNotice()">Șterge anunț</button><button class="dc-btn" type="button" onclick="copyAdminHash()">Copiază #admin</button>
         </div>
       </div>
       <div id="dcRk" class="dc-sec">
         <div class="dc-card" style="border-left-color:#23a55a">
           <label class="lbl" for="rkNick">Setează Rank Jucător</label><input id="rkNick" class="inp" placeholder="Nick jucător">
           <select id="rkSel" class="sel" style="margin-top:6px"><option>Member</option><option>Willow</option><option>Infernal</option><option>Immortal</option><option>Helper</option><option>Admin</option><option>Owner</option></select>
-          <button class="dc-btn ok" onclick="setPlayerRank()">Aplică &amp; Copiază LP</button><pre id="rkOut"></pre>
+          <button class="dc-btn ok" type="button" onclick="setPlayerRank()">Aplică &amp; Copiază LP</button><pre id="rkOut"></pre>
         </div>
       </div>
       <div id="dcMod" class="dc-sec">
@@ -115,7 +115,7 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:6px;background:#1e1f2
           <label class="lbl" for="modNick">Sancțiune Staff</label><input id="modNick" class="inp" placeholder="Nick jucător">
           <select id="modType" class="sel" style="margin-top:6px"><option>WARN</option><option>MUTE</option><option>KICK</option><option>BAN</option></select>
           <input id="modReason" class="inp" style="margin-top:6px" placeholder="Motiv / durată">
-          <button class="dc-btn" onclick="makeCmd()">Generează &amp; Copiază</button><pre id="cmdOut"></pre>
+          <button class="dc-btn" type="button" onclick="makeCmd()">Generează &amp; Copiază</button><pre id="cmdOut"></pre>
         </div>
       </div>
       <div id="dcChk" class="dc-sec">
@@ -125,13 +125,13 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:6px;background:#1e1f2
           <label class="chk"><input id="c1" type="checkbox"> Loguri / clip / dovadă verificată</label>
           <label class="chk"><input id="c2" type="checkbox"> UUID / IP / istoric sancțiuni ok</label>
           <label class="chk"><input id="c3" type="checkbox"> Confirmare owner / al 2-lea staff</label>
-          <button class="dc-btn sec" onclick="makeCheck()">Copiază raport</button><pre id="chkOut"></pre>
+          <button class="dc-btn sec" type="button" onclick="makeCheck()">Copiază raport</button><pre id="chkOut"></pre>
         </div>
       </div>
       <div id="dcLog" class="dc-sec">
         <div class="dc-card">
           <div id="userList" class="msg" style="margin:0 0 6px"></div>
-          <button class="dc-btn sec" onclick="exportCfg()">Export JSON</button><button class="dc-btn sec" onclick="clearLogs()">Șterge log</button>
+          <button class="dc-btn sec" type="button" onclick="exportCfg()">Export JSON</button><button class="dc-btn sec" type="button" onclick="clearLogs()">Șterge log</button>
           <pre id="expOut"></pre><pre id="logOut" style="display:block"></pre>
         </div>
       </div>
@@ -144,31 +144,125 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:6px;background:#1e1f2
 <script>
 var RANKS=[{name:"Member",price:"Gratuit"},{name:"Willow",price:"4.99 EUR"},{name:"Infernal",price:"9.99 EUR"},{name:"Immortal",price:"19.99 EUR"}];
 var mode="login",users={},ranks={},currentUser="",cfg={status:"not_ready",ip:"play.laguna-smp.ro",notice:""},logs=[];
+function byId(id){return document.getElementById(id);}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function load(){try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};ranks=JSON.parse(localStorage.getItem("laguna_ranks")||"{}")||{};cfg=Object.assign(cfg,JSON.parse(localStorage.getItem("laguna_cfg")||"{}")||{});logs=JSON.parse(localStorage.getItem("laguna_logs")||"[]")||[];currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){}try{if(!currentUser&&window.name.indexOf("LAGUNA:")===0){var d=JSON.parse(window.name.slice(7));users=d.users||users;ranks=d.ranks||ranks;currentUser=d.session||"";}}catch(e){}}
-function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));localStorage.setItem("laguna_ranks",JSON.stringify(ranks));localStorage.setItem("laguna_cfg",JSON.stringify(cfg));localStorage.setItem("laguna_logs",JSON.stringify(logs.slice(-15)));currentUser?localStorage.setItem("laguna_s",currentUser):localStorage.removeItem("laguna_s");currentUser?sessionStorage.setItem("laguna_s",currentUser):sessionStorage.removeItem("laguna_s");window.name="LAGUNA:"+JSON.stringify({users:users,ranks:ranks,session:currentUser});}catch(e){}}
-function openDcTab(id){var map={dcSrv:"tabSrv",dcRk:"tabRk",dcMod:"tabMod",dcChk:"tabChk",dcLog:"tabLog"};Object.keys(map).forEach(function(k){var sec=document.getElementById(k),tb=document.getElementById(map[k]);if(sec)sec.classList.toggle("open",k===id);if(tb)tb.classList.toggle("active",k===id);});}
+function load(){
+  try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};}catch(e){users={};}
+  try{ranks=JSON.parse(localStorage.getItem("laguna_ranks")||"{}")||{};}catch(e){ranks={};}
+  try{cfg=Object.assign({status:"not_ready",ip:"play.laguna-smp.ro",notice:""},JSON.parse(localStorage.getItem("laguna_cfg")||"{}")||{});}catch(e){}
+  try{logs=JSON.parse(localStorage.getItem("laguna_logs")||"[]")||[];}catch(e){logs=[];}
+  try{currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){currentUser="";}
+  try{
+    if(!currentUser&&typeof window.name==="string"&&window.name.indexOf("LAGUNA:")===0){
+      var d=JSON.parse(window.name.slice(7));
+      if(d&&typeof d==="object"){users=d.users||users;ranks=d.ranks||ranks;currentUser=d.session||"";}
+    }
+  }catch(e){}
+}
+function save(){
+  try{localStorage.setItem("laguna_u",JSON.stringify(users));}catch(e){}
+  try{localStorage.setItem("laguna_ranks",JSON.stringify(ranks));}catch(e){}
+  try{localStorage.setItem("laguna_cfg",JSON.stringify(cfg));}catch(e){}
+  try{localStorage.setItem("laguna_logs",JSON.stringify(logs.slice(-15)));}catch(e){}
+  try{
+    if(currentUser){localStorage.setItem("laguna_s",currentUser);sessionStorage.setItem("laguna_s",currentUser);}
+    else{localStorage.removeItem("laguna_s");sessionStorage.removeItem("laguna_s");}
+  }catch(e){}
+  try{window.name="LAGUNA:"+JSON.stringify({users:users,ranks:ranks,session:currentUser});}catch(e){}
+}
+function openDcTab(id){
+  var map={dcSrv:"tabSrv",dcRk:"tabRk",dcMod:"tabMod",dcChk:"tabChk",dcLog:"tabLog"};
+  Object.keys(map).forEach(function(k){
+    var sec=byId(k),tb=byId(map[k]);
+    if(sec)sec.classList.toggle("open",k===id);
+    if(tb)tb.classList.toggle("active",k===id);
+  });
+}
 function getUserRank(nick){return (nick&&ranks[nick.toLowerCase()])||"Member";}
-function renderRankShop(){var cur=getUserRank(currentUser);rankShop.innerHTML=RANKS.map(function(r){var active=cur===r.name;return '<div class="rk-row"><div><b>'+esc(r.name)+'</b> <span style="color:#94a3b8">('+esc(r.price)+')</span></div><button class="pill '+(active?'warn':'dark')+'" style="margin:0" onclick="pickRank(\''+esc(r.name)+'\')">'+(active?'Activ':'Selectează')+'</button></div>';}).join("");}
-function pickRank(name){if(!currentUser)return;ranks[currentUser.toLowerCase()]=name;save();renderBadge();renderRankShop();stCopy.textContent="Rank selectat: "+name;}
-function setPlayerRank(){var n=(rkNick.value||"").trim();if(!n){admMsg.textContent="Introdu nick.";return;}var r=rkSel.value;ranks[n.toLowerCase()]=r;save();var cmd="/lp user "+n+" parent set "+r.toLowerCase();rkOut.textContent=cmd;rkOut.style.display="block";addLog("Rank "+n+" -> "+r);renderBadge();renderRankShop();copyText(cmd,"admMsg");}
-function renderBadge(){var isAdm=location.hash==="#admin";topRole.textContent=isAdm?"Admin":getUserRank(currentUser);}
-function addLog(txt){var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});logs.push("["+t+"] "+txt);logs=logs.slice(-15);save();renderLogs();}
-function renderLogs(){logOut.textContent=logs.length?"AUDIT LOG:\n"+logs.join("\n"):"AUDIT LOG: gol";}
-function clearLogs(){logs=[];save();renderLogs();admMsg.textContent="Log șters.";}
-function applyCfg(){ipDisplay.textContent=cfg.ip;admStatus.value=cfg.status;admIp.value=cfg.ip;admNotice.value=cfg.notice;globalNotice.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";globalNotice.classList.toggle("show",!!cfg.notice);var k=Object.keys(users);userList.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");renderRankShop();renderBadge();renderLogs();}
-function saveCfg(){cfg={status:admStatus.value,ip:(admIp.value||"play.laguna-smp.ro").trim(),notice:(admNotice.value||"").trim()};save();applyCfg();addLog("Cfg -> "+cfg.status+(cfg.notice?" | "+cfg.notice:""));admMsg.textContent="Salvat.";}
-function clearNotice(){admNotice.value="";saveCfg();}
-function openAdminDirect(e){if(e)e.preventDefault();if(!currentUser){currentUser="Admin";save();}location.hash="#admin";render();openPanel("pAdmin");}
-function render(){var isAdm=location.hash==="#admin";authScreen.style.display=(currentUser||isAdm)?"none":"block";siteScreen.style.display=(currentUser||isAdm)?"block":"none";if(!(currentUser||isAdm))return;topNick.textContent=currentUser||"Admin";applyCfg();if(isAdm)openPanel("pAdmin");}
-function setMode(m){mode=m;tLogin.className="tab"+(m==="login"?" active":"");tReg.className="tab"+(m==="reg"?" active":"");accBtn.textContent=m==="reg"?"Creează cont":"Intră în cont";accMsg.textContent="";}
-function authSubmit(){var raw=accUser.value.trim(),k=raw.toLowerCase(),p=accPass.value;if(k.length<2||p.length<4){accMsg.textContent="User min 2, parolă min 4.";return;}if(mode==="login"&&users[k]&&users[k]!==p){accMsg.textContent="Parolă greșită.";return;}users[k]=p;if(!ranks[k])ranks[k]="Member";currentUser=raw;save();accPass.value="";render();}
-function logout(){currentUser="";if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);save();render();}
-function openPanel(id){["pWelcome","pInstagram","pTikTok","pStore","pRules","pAdmin"].forEach(function(x){var el=document.getElementById(x);if(el)el.classList.toggle("open",x===id);});renderBadge();}
-function togglePanel(id){var el=document.getElementById(id);openPanel(el&&el.classList.contains("open")?"":id);}
-function copyIp(){ipMsg.textContent=cfg.status==="not_ready"?"Nu e gata server încă.":cfg.status==="maintenance"?"Server în mentenanță.":"";if(cfg.status==="online")copyText(cfg.ip,"ipMsg");}
-function makeCmd(){var n=modNick.value.trim();if(!n){admMsg.textContent="Introdu nick.";return;}var cmd="/"+modType.value.toLowerCase()+" "+n+" "+(modReason.value||"Regulament").trim();cmdOut.textContent=cmd;cmdOut.style.display="block";addLog(cmd);copyText(cmd,"admMsg");}
-function makeCheck(){var n=(chkNick.value||"jucător").trim(),lbl=chkType.options[chkType.selectedIndex].text,done=[c1.checked?"dovadă":"-",c2.checked?"istoric":"-",c3.checked?"confirmare":"-"].join("/");var txt="["+lbl+"] "+n+" -> "+done;chkOut.textContent=txt;chkOut.style.display="block";addLog(txt);copyText(txt,"admMsg");}
-function exportCfg(){var s=JSON.stringify({cfg:cfg,users:Object.keys(users).length,ranks:ranks,logs:logs.length,by:currentUser},null,2);expOut.textContent=s;expOut.style.display="block";addLog("Export JSON");copyText(s,"admMsg");}
-function copyText(t,id){var o=document.getElementById(id);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){if(o)o.textContent="Copiat: "+t;},function(){if(o)o.textContent=t;});else if(o)o.textContent=t;}
-window.addEventListener("has
+function renderRankShop(){
+  var shop=byId("rankShop");
+  if(!shop)return;
+  var cur=getUserRank(currentUser);
+  shop.innerHTML=RANKS.map(function(r){
+    var active=cur===r.name;
+    return '<div class="rk-row"><div><b>'+esc(r.name)+'</b> <span style="color:#94a3b8">('+esc(r.price)+')</span></div><button class="pill '+(active?"warn":"dark")+'" type="button" style="margin:0" data-rank="'+esc(r.name)+'" onclick="pickRank(this.getAttribute(\x27data-rank\x27))">'+(active?"Activ":"Selectează")+'</button></div>';
+  }).join("");
+}
+function pickRank(name){
+  if(!currentUser||!name)return;
+  ranks[currentUser.toLowerCase()]=name;
+  save();renderBadge();renderRankShop();
+  var st=byId("stCopy");if(st)st.textContent="Rank selectat: "+name;
+}
+function setPlayerRank(){
+  var admMsg=byId("admMsg"),rkNick=byId("rkNick"),rkSel=byId("rkSel"),rkOut=byId("rkOut");
+  var n=(rkNick&&rkNick.value||"").trim();
+  if(!n){if(admMsg)admMsg.textContent="Introdu nick.";return;}
+  var r=rkSel?rkSel.value:"Member";
+  ranks[n.toLowerCase()]=r;
+  save();
+  var cmd="/lp user "+n+" parent set "+r.toLowerCase();
+  if(rkOut){rkOut.textContent=cmd;rkOut.style.display="block";}
+  addLog("Rank "+n+" -> "+r);renderBadge();renderRankShop();copyText(cmd,"admMsg");
+}
+function renderBadge(){
+  var role=byId("topRole");
+  if(!role)return;
+  role.textContent=(location.hash==="#admin")?"Admin":getUserRank(currentUser);
+}
+function addLog(txt){
+  var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});
+  logs.push("["+t+"] "+txt);logs=logs.slice(-15);save();renderLogs();
+}
+function renderLogs(){
+  var out=byId("logOut");
+  if(out)out.textContent=logs.length?"AUDIT LOG:\n"+logs.join("\n"):"AUDIT LOG: gol";
+}
+function clearLogs(){logs=[];save();renderLogs();var m=byId("admMsg");if(m)m.textContent="Log șters.";}
+function applyCfg(){
+  var ipD=byId("ipDisplay"),admS=byId("admStatus"),admI=byId("admIp"),admN=byId("admNotice"),gn=byId("globalNotice"),ul=byId("userList");
+  if(ipD)ipD.textContent=cfg.ip;
+  if(admS)admS.value=cfg.status;
+  if(admI)admI.value=cfg.ip;
+  if(admN)admN.value=cfg.notice;
+  if(gn){gn.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";gn.classList.toggle("show",!!cfg.notice);}
+  var k=Object.keys(users);
+  if(ul)ul.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");
+  renderRankShop();renderBadge();renderLogs();
+}
+function saveCfg(){
+  var admS=byId("admStatus"),admI=byId("admIp"),admN=byId("admNotice"),m=byId("admMsg");
+  cfg={status:admS?admS.value:"not_ready",ip:((admI&&admI.value)||"play.laguna-smp.ro").trim(),notice:((admN&&admN.value)||"").trim()};
+  save();applyCfg();addLog("Cfg -> "+cfg.status+(cfg.notice?" | "+cfg.notice:""));
+  if(m)m.textContent="Salvat.";
+}
+function clearNotice(){var admN=byId("admNotice");if(admN)admN.value="";saveCfg();}
+function copyAdminHash(){copyText(location.href.split("#")[0]+"#admin","admMsg");}
+function openAdminDirect(e){
+  if(e&&e.preventDefault)e.preventDefault();
+  if(!currentUser){currentUser="Admin";save();}
+  location.hash="#admin";render();openPanel("pAdmin");
+}
+function render(){
+  var isAdm=location.hash==="#admin";
+  var auth=byId("authScreen"),site=byId("siteScreen"),tn=byId("topNick");
+  if(auth)auth.style.display=(currentUser||isAdm)?"none":"block";
+  if(site)site.style.display=(currentUser||isAdm)?"block":"none";
+  if(!(currentUser||isAdm))return;
+  if(tn)tn.textContent=currentUser||"Admin";
+  applyCfg();
+  if(isAdm)openPanel("pAdmin");
+}
+function setMode(m){
+  mode=m;
+  var tL=byId("tLogin"),tR=byId("tReg"),btn=byId("accBtn"),msg=byId("accMsg");
+  if(tL)tL.className="tab"+(m==="login"?" active":"");
+  if(tR)tR.className="tab"+(m==="reg"?" active":"");
+  if(btn)btn.textContent=m==="reg"?"Creează cont":"Intră în cont";
+  if(msg)msg.textContent="";
+}
+function authSubmit(){
+  var uEl=byId("accUser"),pEl=byId("accPass"),msg=byId("accMsg");
+  var raw=(uEl&&uEl.value||"").trim(),k=raw.toLowerCase(),p=pEl?pEl.value:"";
+  if(k.length<2||p.length<4){if(msg)msg.textContent="User min 2, parolă min 4.";return;}
+  if(mode==="login"&&users[k]&&users[k]!==p){if(msg)msg.textContent="Pa
