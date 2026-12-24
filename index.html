@@ -75,17 +75,25 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
       <input id="modReason" class="inp" style="margin-top:6px" placeholder="Motiv / durată">
       <button class="pill" onclick="makeCmd()">Generează &amp; Copiază</button><pre id="cmdOut"></pre>
     </div>
-    <div class="step"><div id="userList" class="msg" style="margin:0"></div><button class="pill dark" onclick="exportCfg()">Export JSON</button><pre id="expOut"></pre><div id="admMsg" class="msg"></div></div>
+    <div class="step">
+      <label class="lbl" for="tktNick">Ticket / Refund</label><input id="tktNick" class="inp" placeholder="Nick jucător">
+      <select id="tktType" class="sel" style="margin-top:6px"><option value="rank">Rank lipsă</option><option value="pay">Plată neconfirmată</option><option value="appeal">Unban / Apel</option><option value="bug">Bug report</option></select>
+      <button class="pill dark" onclick="makeTicket()">Copiază răspuns</button><pre id="tktOut"></pre>
+    </div>
+    <div class="step"><div id="userList" class="msg" style="margin:0"></div><button class="pill dark" onclick="exportCfg()">Export JSON</button><button class="pill dark" onclick="clearLogs()">Șterge log</button><pre id="expOut"></pre><pre id="logOut" style="display:block"></pre><div id="admMsg" class="msg"></div></div>
   </div>
   <a class="foot-link" href="#admin" onclick="openAdminDirect(event)">Admin (#admin)</a>
 </div>
 
 <script>
-var mode="login",users={},currentUser="",cfg={status:"not_ready",ip:"play.laguna-smp.ro",notice:""};
-function load(){try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};cfg=Object.assign(cfg,JSON.parse(localStorage.getItem("laguna_cfg")||"{}")||{});currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){}try{if(!currentUser&&window.name.indexOf("LAGUNA:")===0){var d=JSON.parse(window.name.slice(7));users=d.users||users;currentUser=d.session||"";}}catch(e){}}
-function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));localStorage.setItem("laguna_cfg",JSON.stringify(cfg));currentUser?localStorage.setItem("laguna_s",currentUser):localStorage.removeItem("laguna_s");currentUser?sessionStorage.setItem("laguna_s",currentUser):sessionStorage.removeItem("laguna_s");window.name="LAGUNA:"+JSON.stringify({users:users,session:currentUser});}catch(e){}}
-function applyCfg(){ipDisplay.textContent=cfg.ip;admStatus.value=cfg.status;admIp.value=cfg.ip;admNotice.value=cfg.notice;globalNotice.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";globalNotice.classList.toggle("show",!!cfg.notice);var k=Object.keys(users);userList.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");}
-function saveCfg(){cfg={status:admStatus.value,ip:(admIp.value||"play.laguna-smp.ro").trim(),notice:(admNotice.value||"").trim()};save();applyCfg();admMsg.textContent="Salvat.";}
+var mode="login",users={},currentUser="",cfg={status:"not_ready",ip:"play.laguna-smp.ro",notice:""},logs=[];
+function load(){try{users=JSON.parse(localStorage.getItem("laguna_u")||"{}")||{};cfg=Object.assign(cfg,JSON.parse(localStorage.getItem("laguna_cfg")||"{}")||{});logs=JSON.parse(localStorage.getItem("laguna_logs")||"[]")||[];currentUser=localStorage.getItem("laguna_s")||sessionStorage.getItem("laguna_s")||"";}catch(e){}try{if(!currentUser&&window.name.indexOf("LAGUNA:")===0){var d=JSON.parse(window.name.slice(7));users=d.users||users;currentUser=d.session||"";}}catch(e){}}
+function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));localStorage.setItem("laguna_cfg",JSON.stringify(cfg));localStorage.setItem("laguna_logs",JSON.stringify(logs.slice(-15)));currentUser?localStorage.setItem("laguna_s",currentUser):localStorage.removeItem("laguna_s");currentUser?sessionStorage.setItem("laguna_s",currentUser):sessionStorage.removeItem("laguna_s");window.name="LAGUNA:"+JSON.stringify({users:users,session:currentUser});}catch(e){}}
+function addLog(txt){var t=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});logs.push("["+t+"] "+txt);logs=logs.slice(-15);save();renderLogs();}
+function renderLogs(){logOut.textContent=logs.length?"AUDIT LOG:\n"+logs.join("\n"):"AUDIT LOG: gol";}
+function clearLogs(){logs=[];save();renderLogs();admMsg.textContent="Log șters.";}
+function applyCfg(){ipDisplay.textContent=cfg.ip;admStatus.value=cfg.status;admIp.value=cfg.ip;admNotice.value=cfg.notice;globalNotice.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";globalNotice.classList.toggle("show",!!cfg.notice);var k=Object.keys(users);userList.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");renderLogs();}
+function saveCfg(){cfg={status:admStatus.value,ip:(admIp.value||"play.laguna-smp.ro").trim(),notice:(admNotice.value||"").trim()};save();applyCfg();addLog("Cfg -> "+cfg.status+(cfg.notice?" | "+cfg.notice:""));admMsg.textContent="Salvat.";}
 function clearNotice(){admNotice.value="";saveCfg();}
 function openAdminDirect(e){if(e)e.preventDefault();if(!currentUser){currentUser="Admin";save();}location.hash="#admin";render();openPanel("pAdmin");}
 function render(){var isAdm=location.hash==="#admin";authScreen.style.display=(currentUser||isAdm)?"none":"block";siteScreen.style.display=(currentUser||isAdm)?"block":"none";if(!(currentUser||isAdm))return;topNick.textContent=currentUser||"Admin";applyCfg();if(isAdm)openPanel("pAdmin");}
@@ -95,8 +103,9 @@ function logout(){currentUser="";if(location.hash==="#admin")history.replaceStat
 function openPanel(id){["pWelcome","pInstagram","pTikTok","pStore","pRules","pSupport","pAdmin"].forEach(function(x){var el=document.getElementById(x);if(el)el.classList.toggle("open",x===id);});topRole.textContent=id==="pAdmin"?"Admin":"Jucător";}
 function togglePanel(id){var el=document.getElementById(id);openPanel(el&&el.classList.contains("open")?"":id);}
 function copyIp(){ipMsg.textContent=cfg.status==="not_ready"?"Nu e gata server încă.":cfg.status==="maintenance"?"Server în mentenanță.":"";if(cfg.status==="online")copyText(cfg.ip,"ipMsg");}
-function makeCmd(){var n=modNick.value.trim();if(!n){admMsg.textContent="Introdu nick.";return;}var cmd="/"+modType.value.toLowerCase()+" "+n+" "+(modReason.value||"Regulament").trim();cmdOut.textContent=cmd;cmdOut.style.display="block";copyText(cmd,"admMsg");}
-function exportCfg(){var s=JSON.stringify({cfg:cfg,users:Object.keys(users).length,by:currentUser},null,2);expOut.textContent=s;expOut.style.display="block";copyText(s,"admMsg");}
+function makeCmd(){var n=modNick.value.trim();if(!n){admMsg.textContent="Introdu nick.";return;}var cmd="/"+modType.value.toLowerCase()+" "+n+" "+(modReason.value||"Regulament").trim();cmdOut.textContent=cmd;cmdOut.style.display="block";addLog(cmd);copyText(cmd,"admMsg");}
+function makeTicket(){var n=(tktNick.value||"jucător").trim(),tp=tktType.value,map={rank:"Salut "+n+", verificăm livrarea rank-ului pe cont. Te rugăm să lași dovada plății.",pay:"Salut "+n+", trimite-i mesaj privat lui @zeeny._.13 cu dovada plății pentru confirmare.",appeal:"Salut "+n+", cererea ta de apel a fost notată. Revin cu răspuns după verificare.",bug:"Salut "+n+", mulțumim pentru raport! Am trimis bug-ul la echipa tehnică."};var txt=map[tp]||map.bug;tktOut.textContent=txt;tktOut.style.display="block";addLog("Ticket "+tp+" -> "+n);copyText(txt,"admMsg");}
+function exportCfg(){var s=JSON.stringify({cfg:cfg,users:Object.keys(users).length,logs:logs.length,by:currentUser},null,2);expOut.textContent=s;expOut.style.display="block";addLog("Export JSON");copyText(s,"admMsg");}
 function copyText(t,id){var o=document.getElementById(id);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){if(o)o.textContent="Copiat: "+t;},function(){if(o)o.textContent=t;});else if(o)o.textContent=t;}
 window.addEventListener("hashchange",render);load();render();
 </script>
