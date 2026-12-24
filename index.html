@@ -46,7 +46,6 @@
       <button class="tab" data-t="mMembers" type="button">Membri Site</button>
     </div>
 
-    <!-- MENIU 1: CINE ARE RANK-URI PE SITE -->
     <section id="mWhoRanks" class="sec open">
       <div class="card" style="border-left-color:#f5bd38">
         <div id="rankStats" class="stats"></div>
@@ -64,16 +63,10 @@
             <option value="Member">Member</option>
           </select>
         </div>
-        <div class="row">
-          <button id="impRanksBtn" class="btn secBtn" type="button">Import ranks.json</button>
-          <button id="expWhoJson" class="btn gold" type="button">Copiază ranks.json</button>
-        </div>
-        <input id="impRanksIn" class="inp" style="margin-top:8px" placeholder='Lipește JSON din ranks.json (ex: {"zenny":{"nick":"Zenny","rank":"Owner"}})'>
       </div>
       <div id="whoRanksList"></div>
     </section>
 
-    <!-- MENIU 2: RANKS SET FOR SITE -->
     <section id="mRanks" class="sec">
       <div class="card" style="border-left-color:#23a55a">
         <label class="lbl" for="siteUrl">URL Site LAGUNA</label>
@@ -96,7 +89,6 @@
 
         <div class="row">
           <button id="setRankBtn" class="btn ok" type="button">Setează rank &amp; Link</button>
-          <button id="copyRanksJson" class="btn secBtn" type="button">Copiază ranks.json</button>
           <button id="clrRanksBtn" class="btn bad" type="button">Șterge rank-urile</button>
         </div>
 
@@ -107,26 +99,20 @@
       </div>
     </section>
 
-    <!-- MENIU 3: LOGS -->
     <section id="mLogs" class="sec">
       <div class="card" style="border-left-color:#f5bd38">
-        <input id="logFilter" class="inp" placeholder="Filtrează logurile (ex: rank, login, Zenny)">
+        <input id="logFilter" class="inp" placeholder="Filtrează logurile (ex: rank, Zenny)">
         <div class="row">
-          <button id="expLogsBtn" class="btn secBtn" type="button">Export Logs JSON</button>
           <button id="clrLogsBtn" class="btn bad" type="button">Șterge Logs</button>
         </div>
         <div id="logsOut" class="linkbox">Niciun log încă.</div>
       </div>
     </section>
 
-    <!-- MENIU 4: MEMBRI CARE AU INTRAT PE SITE -->
     <section id="mMembers" class="sec">
       <div class="card" style="border-left-color:#93c5fd">
         <input id="memSearch" class="inp" placeholder="Caută membru după nickname...">
-        <input id="memImpIn" class="inp" placeholder="Lipește JSON exportat de membri / sesiune">
         <div class="row">
-          <button id="memImpBtn" class="btn" type="button">Import Membri JSON</button>
-          <button id="memExpBtn" class="btn secBtn" type="button">Export Membri JSON</button>
           <button id="memClrBtn" class="btn bad" type="button">Șterge Membri</button>
         </div>
       </div>
@@ -138,22 +124,34 @@
 
   <script>
     (function(){
-      var K="LAGUNA_ADMIN_V4",ORDER=["Owner","Admin","Moderator","Helper","Immortal","Infernal","Willow","Member"];
+      var K="LAGUNA_ADMIN_V5",ORDER=["Owner","Admin","Moderator","Helper","Immortal","Infernal","Willow","Member"];
       var $=function(id){return document.getElementById(id);};
-      var state={
-        siteUrl:"https://zenny13980.github.io/LAGUNA/",
-        ranks:{},
-        logs:[],
-        members:{}
-      };
+      var state={siteUrl:"https://zenny13980.github.io/LAGUNA/",ranks:{},logs:[],members:{}};
 
       function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
       function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(function(){});}
-      function save(){try{sessionStorage.setItem(K,JSON.stringify(state));}catch(e){}}
+      function save(){
+        try{localStorage.setItem(K,JSON.stringify(state));}catch(e){}
+        try{sessionStorage.setItem(K,JSON.stringify(state));}catch(e){}
+      }
       function load(){
         try{
-          var d=JSON.parse(sessionStorage.getItem(K)||"{}");
+          var raw=localStorage.getItem(K)||sessionStorage.getItem(K)||"{}";
+          var d=JSON.parse(raw);
           if(d&&typeof d==="object")state=Object.assign(state,d);
+        }catch(e){}
+        try{
+          if(location.hash.indexOf("#ranks=")===0){
+            var p=JSON.parse(decodeURIComponent(location.hash.slice(7)));
+            if(p&&typeof p==="object"&&!Array.isArray(p)){
+              Object.keys(p).forEach(function(k){
+                var v=p[k];
+                if(typeof v==="string")state.ranks[k.toLowerCase()]={nick:k,rank:v};
+                else if(v&&v.rank)state.ranks[k.toLowerCase()]={nick:v.nick||k,rank:v.rank,updatedAt:v.updatedAt||""};
+              });
+              save();
+            }
+          }
         }catch(e){}
       }
       function addLog(type,text){
@@ -204,7 +202,7 @@
         });
 
         if(!filtered.length){
-          $("whoRanksList").innerHTML='<div class="muted">Niciun jucător găsit cu rank pe site.</div>';
+          $("whoRanksList").innerHTML='<div class="muted">Niciun jucător găsit cu rank pe site. Mergi la Setează Rank ca să adaugi primul jucător.</div>';
           return;
         }
 
@@ -310,27 +308,6 @@
       $("whoSearch").oninput=renderWhoRanks;
       $("whoFilterRank").onchange=renderWhoRanks;
 
-      $("impRanksBtn").onclick=function(){
-        try{
-          var p=JSON.parse($("impRanksIn").value);
-          if(!p||typeof p!=="object"||Array.isArray(p))throw new Error();
-          Object.keys(p).forEach(function(k){
-            var v=p[k];
-            if(typeof v==="string")state.ranks[k.toLowerCase()]={nick:k,rank:v};
-            else if(v&&v.rank)state.ranks[k.toLowerCase()]={nick:v.nick||k,rank:v.rank,updatedAt:v.updatedAt||""};
-          });
-          save();renderAll();
-          addLog("IMPORT","Importat lista ranks.json");
-          $("msg").textContent="Rank-urile au fost încărcate în lista Cine are Rank.";
-        }catch(e){$("msg").textContent="JSON invalid pentru ranks.json.";}
-      };
-
-      $("expWhoJson").onclick=function(){
-        var s=JSON.stringify(state.ranks,null,2);
-        $("impRanksIn").value=s;copy(s);
-        $("msg").textContent="ranks.json copiat în clipboard.";
-      };
-
       $("setRankBtn").onclick=function(){
         var nick=$("nick").value.trim(),rank=$("rank").value;
         if(nick.length<2){$("msg").textContent="Introdu nickname-ul membrului.";return;}
@@ -342,14 +319,7 @@
         var url=makeShareUrl();
         copy(url);
         addLog("RANK",nick+" -> "+rank);
-        $("msg").textContent="Setat "+rank+" pentru "+nick+".";
-      };
-
-      $("copyRanksJson").onclick=function(){
-        var s=JSON.stringify(state.ranks,null,2);
-        copy(s);
-        addLog("EXPORT","Copiat ranks.json");
-        $("msg").textContent="JSON pentru ranks.json copiat.";
+        $("msg").textContent="Setat "+rank+" pentru "+nick+". Link-ul a fost copiat.";
       };
 
       $("clrRanksBtn").onclick=function(){
@@ -359,32 +329,9 @@
       };
 
       $("logFilter").oninput=renderLogs;
-      $("expLogsBtn").onclick=function(){
-        var s=JSON.stringify(state.logs,null,2);
-        $("logsOut").textContent=s;copy(s);
-        $("msg").textContent="Logs JSON copiat.";
-      };
       $("clrLogsBtn").onclick=function(){state.logs=[];save();renderLogs();$("msg").textContent="Logs șterse.";};
 
       $("memSearch").oninput=renderMembers;
-      $("memImpBtn").onclick=function(){
-        try{
-          var p=JSON.parse($("memImpIn").value);
-          if(Array.isArray(p)){
-            p.forEach(function(m){if(m&&m.nick)state.members[m.nick.toLowerCase()]=m;});
-          }else if(p&&typeof p==="object"){
-            state.members=Object.assign({},state.members,p);
-          }else{throw new Error();}
-          save();renderMembers();
-          addLog("MEMBRI","Import listă membri");
-          $("msg").textContent="Membri importați.";
-        }catch(e){$("msg").textContent="JSON invalid pentru membri.";}
-      };
-      $("memExpBtn").onclick=function(){
-        var s=JSON.stringify(state.members,null,2);
-        $("memImpIn").value=s;copy(s);
-        $("msg").textContent="Membri JSON copiat.";
-      };
       $("memClrBtn").onclick=function(){
         state.members={};save();renderMembers();
         addLog("MEMBRI","Șters lista de membri");
