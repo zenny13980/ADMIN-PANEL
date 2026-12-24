@@ -22,6 +22,7 @@
 .msg,.ip-msg{margin-top:8px;font-size:13px;color:#93c5fd;min-height:16px}.ip-msg{color:#fca5a5;font-weight:700}
 .notice{display:none;margin-bottom:12px;padding:11px 13px;border-radius:12px;background:#2a1f0b;border:1px solid #f59e0b;color:#fde68a;font-weight:700}.notice.show{display:block}
 pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a12;border:1px solid #f59e0b;color:#fef3c7;font-size:12px;white-space:pre-wrap}
+.foot-link{display:inline-block;margin-top:10px;font-size:12px;color:#fbbf24;text-decoration:none;opacity:.85}
 </style>
 </head>
 <body>
@@ -32,6 +33,7 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
   <label class="lbl" for="accPass">Parolă (min. 4)</label><input id="accPass" class="inp" type="password" placeholder="••••">
   <button id="accBtn" class="btn blue" style="text-align:center" onclick="authSubmit()">Intră în cont</button>
   <div id="accMsg" class="msg"></div>
+  <a class="foot-link" href="#admin" onclick="openAdminDirect(event)">Admin (#admin)</a>
 </div>
 
 <div id="siteScreen" class="box">
@@ -75,6 +77,7 @@ pre{display:none;margin-top:8px;padding:10px;border-radius:10px;background:#070a
     </div>
     <div class="step"><div id="userList" class="msg" style="margin:0"></div><button class="pill dark" onclick="exportCfg()">Export JSON</button><pre id="expOut"></pre><div id="admMsg" class="msg"></div></div>
   </div>
+  <a class="foot-link" href="#admin" onclick="openAdminDirect(event)">Admin (#admin)</a>
 </div>
 
 <script>
@@ -84,10 +87,11 @@ function save(){try{localStorage.setItem("laguna_u",JSON.stringify(users));local
 function applyCfg(){ipDisplay.textContent=cfg.ip;admStatus.value=cfg.status;admIp.value=cfg.ip;admNotice.value=cfg.notice;globalNotice.textContent=cfg.notice?"ANUNȚ: "+cfg.notice:"";globalNotice.classList.toggle("show",!!cfg.notice);var k=Object.keys(users);userList.textContent="Conturi locale ("+k.length+")"+(k.length?": "+k.join(", "):"");}
 function saveCfg(){cfg={status:admStatus.value,ip:(admIp.value||"play.laguna-smp.ro").trim(),notice:(admNotice.value||"").trim()};save();applyCfg();admMsg.textContent="Salvat.";}
 function clearNotice(){admNotice.value="";saveCfg();}
-function render(){authScreen.style.display=currentUser?"none":"block";siteScreen.style.display=currentUser?"block":"none";if(!currentUser)return;topNick.textContent=currentUser;applyCfg();if(location.hash==="#admin")openPanel("pAdmin");}
+function openAdminDirect(e){if(e)e.preventDefault();if(!currentUser){currentUser="Admin";save();}location.hash="#admin";render();openPanel("pAdmin");}
+function render(){var isAdm=location.hash==="#admin";authScreen.style.display=(currentUser||isAdm)?"none":"block";siteScreen.style.display=(currentUser||isAdm)?"block":"none";if(!(currentUser||isAdm))return;topNick.textContent=currentUser||"Admin";applyCfg();if(isAdm)openPanel("pAdmin");}
 function setMode(m){mode=m;tLogin.className="tab"+(m==="login"?" active":"");tReg.className="tab"+(m==="reg"?" active":"");accBtn.textContent=m==="reg"?"Creează cont":"Intră în cont";accMsg.textContent="";}
 function authSubmit(){var raw=accUser.value.trim(),k=raw.toLowerCase(),p=accPass.value;if(k.length<2||p.length<4){accMsg.textContent="User min 2, parolă min 4.";return;}if(mode==="login"&&users[k]&&users[k]!==p){accMsg.textContent="Parolă greșită.";return;}users[k]=p;currentUser=raw;save();accPass.value="";render();}
-function logout(){currentUser="";save();render();}
+function logout(){currentUser="";if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);save();render();}
 function openPanel(id){["pWelcome","pInstagram","pTikTok","pStore","pRules","pSupport","pAdmin"].forEach(function(x){var el=document.getElementById(x);if(el)el.classList.toggle("open",x===id);});topRole.textContent=id==="pAdmin"?"Admin":"Jucător";}
 function togglePanel(id){var el=document.getElementById(id);openPanel(el&&el.classList.contains("open")?"":id);}
 function copyIp(){ipMsg.textContent=cfg.status==="not_ready"?"Nu e gata server încă.":cfg.status==="maintenance"?"Server în mentenanță.":"";if(cfg.status==="online")copyText(cfg.ip,"ipMsg");}
