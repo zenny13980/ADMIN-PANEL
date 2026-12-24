@@ -1,1 +1,423 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LAGUNA SITE</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:14px;background:#0b1020;color:#f4f4f5;font-family:Arial,sans-serif}
+    .auth-box{max-width:440px;margin:24px auto;background:#121a33;border:2px solid #334155;border-radius:24px;padding:20px}
+    .box{display:none;max-width:560px;margin:0 auto;background:#121a33;border:2px solid #334155;border-radius:24px;padding:20px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:-20px -20px 18px;background:#1b0b0b;border-bottom:2px solid #5c2b2b;border-radius:22px 22px 0 0;flex-wrap:wrap}
+    .brand-title{font-size:20px;font-weight:900}
+    .user-area{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .nick{font-size:16px;font-weight:800}
+    .role-badge{padding:5px 10px;border-radius:10px;background:#3d2222;border:1px solid #7c4444;font-size:13px;font-weight:800}
+    .exit-btn{padding:8px 12px;border-radius:10px;border:1px solid #7c4444;background:#2d1515;color:#fff;font-weight:800;cursor:pointer}
+    .title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+    .site-logo{height:30px;width:auto;border-radius:6px;border:1px solid #2b4a4d}
+    .btn{display:block;width:100%;margin:10px 0;padding:15px 16px;border-radius:16px;border:2px solid #64748b;background:#273046;color:#fff;font-size:19px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
+    .blue{background:#2563eb;border-color:#93c5fd}
+    .dc-btn{background:#1d4ed8;border-color:#ffffff;color:#ffffff}
+    .ig-btn{background:#4a1d42;border-color:#f472b6}
+    .tt-btn{background:#090a0f;border-color:#25f4ee;color:#ffffff;box-shadow:inset 2px 0 0 #fe2c55}
+    .notice{display:none;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#2a1f0b;border:1px solid #f59e0b;color:#fde68a;font-size:14px;font-weight:700}
+    .notice.show{display:block}
+    .ip-card{margin:12px 0;padding:14px;border-radius:16px;background:#161b2e;border:2px solid #475569}
+    .ip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .ip-code{font-family:monospace;color:#93c5fd;font-weight:700}
+    .ip-msg{margin-top:8px;font-size:13px;font-weight:700;color:#fca5a5;min-height:18px}
+    .panel{display:none;margin-top:12px;padding:16px;border-radius:16px;background:#141318;border:2px solid #60a5fa}
+    .panel.open{display:block}
+    .ig-panel{background:#1e1222;border-color:#f472b6}
+    .tt-panel{background:#090a0f;border-color:#25f4ee}
+    .admin-panel{background:#19101a;border-color:#f59e0b}
+    .step{margin:10px 0;padding:12px;border-radius:12px;background:#191817;border:1px solid #2b2b30}
+    .tag{display:inline-block;padding:3px 9px;border-radius:7px;background:#2e343b;font-weight:700;margin-bottom:6px}
+    .linkbtn{display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:999px;background:#2563eb;color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+    .darkbtn{background:#1d2747;border:1px solid #93c5fd}
+    .ig-pill{background:#be185d;border:1px solid #f9a8d4}
+    .tt-pill{background:#11131a;border:1px solid #25f4ee;color:#fff}
+    .warn-pill{background:#b45309;border:1px solid #fcd34d;color:#fff}
+    .lbl{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#cbd5e1}
+    .inp,.txt,.sel{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#0b101b;color:#fff;font-size:15px;font-family:Arial,sans-serif}
+    .txt{min-height:68px;resize:vertical}
+    pre{display:none;margin-top:10px;padding:12px;border-radius:12px;background:#070a12;border:1px solid #f59e0b;color:#fef3c7;font-size:13px;white-space:pre-wrap}
+    .tabs{display:flex;gap:8px;margin-bottom:12px}
+    .tab{flex:1;padding:10px;border-radius:12px;border:1px solid #475569;background:#1e293b;color:#fff;font-weight:700;cursor:pointer}
+    .tab.active{background:#2563eb;border-color:#93c5fd}
+    .msg{margin-top:10px;color:#93c5fd;font-size:13px;min-height:18px}
+    .list-box{margin-top:8px;padding:10px;border-radius:10px;background:#0f1422;border:1px solid #27324a;font-size:13px;color:#cbd5e1}
+  </style>
+</head>
+<body>
 
+  <div id="authScreen" class="auth-box">
+    <div class="title-row">
+      <h1 style="margin:0;font-size:26px">LAGUNA SITE</h1>
+      <svg class="site-logo" viewBox="0 0 120 44" role="img" aria-label="LAGUNA SMP">
+        <rect width="120" height="44" rx="6" fill="#143235"/>
+        <text x="60" y="22" text-anchor="middle" fill="#e11d1d" font-family="Impact,Arial Black,sans-serif" font-size="18">LAGUNA</text>
+        <text x="60" y="38" text-anchor="middle" fill="#f8fafc" font-family="Impact,Arial Black,sans-serif" font-size="12">SMP</text>
+      </svg>
+    </div>
+
+    <div class="tabs">
+      <button id="tLogin" class="tab active" type="button" onclick="setMode('login')">Login</button>
+      <button id="tReg" class="tab" type="button" onclick="setMode('reg')">Register</button>
+    </div>
+
+    <label class="lbl" for="accUser">Nickname</label>
+    <input id="accUser" class="inp" type="text" placeholder="Ex: ITZDAVID">
+
+    <label class="lbl" for="accPass">Parolă (min. 4 caractere)</label>
+    <input id="accPass" class="inp" type="password" placeholder="••••">
+
+    <button id="accBtn" class="btn blue" style="text-align:center;font-size:17px" type="button" onclick="authSubmit()">Intră în cont</button>
+    <div id="accMsg" class="msg"></div>
+  </div>
+
+  <div id="siteScreen" class="box">
+    <div class="topbar">
+      <span class="brand-title">LAGUNA SMP</span>
+      <div class="user-area">
+        <span id="topNick" class="nick"></span>
+        <span id="topRole" class="role-badge">Jucător</span>
+        <button class="exit-btn" type="button" onclick="logout()">Ieși</button>
+      </div>
+    </div>
+
+    <div id="globalNotice" class="notice"></div>
+
+    <div class="title-row">
+      <h1 style="margin:0;font-size:30px">LAGUNA SITE</h1>
+      <svg class="site-logo" viewBox="0 0 120 44" role="img" aria-label="LAGUNA SMP">
+        <rect width="120" height="44" rx="6" fill="#143235"/>
+        <text x="60" y="22" text-anchor="middle" fill="#e11d1d" font-family="Impact,Arial Black,sans-serif" font-size="18">LAGUNA</text>
+        <text x="60" y="38" text-anchor="middle" fill="#f8fafc" font-family="Impact,Arial Black,sans-serif" font-size="12">SMP</text>
+      </svg>
+    </div>
+
+    <div class="ip-card">
+      <div class="ip-row">
+        <div>
+          <div style="font-size:12px;color:#94a3b8;font-weight:700">IP SERVER</div>
+          <div id="ipDisplay" class="ip-code">play.laguna-smp.ro</div>
+        </div>
+        <button class="linkbtn" style="margin:0" type="button" onclick="copyIp()">Copiază IP</button>
+      </div>
+      <div id="ipMsg" class="ip-msg"></div>
+    </div>
+
+    <button class="btn" type="button" onclick="togglePanel('pWelcome')">Welcome</button>
+    <a class="btn dc-btn" href="https://discord.gg/thS4NR8SW" target="_blank" rel="noopener">Discord</a>
+    <button class="btn ig-btn" type="button" onclick="togglePanel('pInstagram')">Instagram</button>
+    <button class="btn tt-btn" type="button" onclick="togglePanel('pTikTok')">TikTok</button>
+    <button class="btn blue" type="button" onclick="togglePanel('pStore')">Store</button>
+    <button class="btn" type="button" onclick="togglePanel('pRules')">Reguli</button>
+    <button class="btn" type="button" onclick="togglePanel('pSupport')">Support</button>
+
+    <div id="pWelcome" class="panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#94a3b8;font-weight:700">BUN VENIT LA</div>
+      <h2 style="margin:4px 0 10px">LAGUNA</h2>
+      <p style="margin:0;line-height:1.5">Bun venit pe LAGUNA, experiența ultimate de Survival cu shop, creată pentru acțiune și progres! Luptă în arena noastră CPvP cu efecte custom de mace și elytra trails. Deblochează loot de top din crate-uri custom, domină economia și urcă în top. Alătură-te azi!</p>
+    </div>
+
+    <div id="pInstagram" class="panel ig-panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#f9a8d4;font-weight:700">SOCIAL MEDIA</div>
+      <h2 style="margin:4px 0 8px">Instagram LAGUNA SMP</h2>
+      <p style="margin:0 0 10px;color:#fbcfe8;line-height:1.5">Urmărește pagina oficială pentru clipuri, noutăți și anunțuri: <b>@zenny._.133</b></p>
+      <a class="linkbtn ig-pill" href="https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk" target="_blank" rel="noopener">Deschide Instagram</a>
+      <button class="linkbtn darkbtn" type="button" onclick="copyText('https://www.instagram.com/zenny._.133?jplx=bXB2cWUxNGoxMTdk','igCopy')">Copiază link</button>
+      <div id="igCopy" class="msg"></div>
+    </div>
+
+    <div id="pTikTok" class="panel tt-panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#25f4ee;font-weight:700">DARK SOCIAL</div>
+      <h2 style="margin:4px 0 8px">TikTok LAGUNA SMP</h2>
+      <p style="margin:0 0 10px;color:#e5e7eb;line-height:1.5">Clipuri CPvP, sneak peeks și anunțuri: <b>@laguna.smp</b></p>
+      <a class="linkbtn tt-pill" href="https://www.tiktok.com/@laguna.smp" target="_blank" rel="noopener">Deschide TikTok</a>
+      <button class="linkbtn darkbtn" type="button" onclick="copyText('https://www.tiktok.com/@laguna.smp','ttCopy')">Copiază link</button>
+      <div id="ttCopy" class="msg"></div>
+    </div>
+
+    <div id="pStore" class="panel">
+      <h2 style="margin:0 0 10px">Store</h2>
+      <p style="margin:4px 0">👑 Rankuri (Willow, Infernal, Immortal) — de la 4.99 EUR</p>
+      <p style="margin:4px 0">🔑 Crate Keys (Laguna, PvP Mace) — de la 4.99 EUR</p>
+      <p style="margin:4px 0">✨ Cosmetice — de la 3.99 EUR</p>
+      <p style="margin:4px 0 12px">💎 Gems / 🪙 Points / 💰 Money — de la 3.99 EUR</p>
+      <div class="step"><div class="tag">1</div><div><b>Alegi produsul</b></div></div>
+      <div class="step"><div class="tag">2</div><div><b>Confirmi pe Discord</b> — @zeeny._.13</div></div>
+      <div class="step"><div class="tag">3</div><div><b>Primești în joc</b></div></div>
+      <a class="linkbtn" href="https://zenny13980.github.io/Store/" target="_blank" rel="noopener">Deschide Store</a>
+      <button class="linkbtn darkbtn" type="button" onclick="copyText('zeeny._.13','storeCopy')">Copiază zeeny._.13</button>
+      <div id="storeCopy" class="msg"></div>
+    </div>
+
+    <div id="pRules" class="panel">
+      <h2 style="margin:0 0 8px">Reguli</h2>
+      <p style="margin:0;color:#cbd5e1">Fără hack-uri, auto-clicker sau exploit-uri. Respectă staff-ul și jucătorii. Fără scam la trade-uri.</p>
+    </div>
+
+    <div id="pSupport" class="panel">
+      <h2 style="margin:0 0 8px">Support</h2>
+      <p style="margin:0;color:#cbd5e1">Ticket: <a style="color:#7dd3fc" href="https://discord.gg/3ctxtcHE4" target="_blank" rel="noopener">discord.gg/3ctxtcHE4</a> · Plăți: <b>zeeny._.13</b></p>
+    </div>
+
+    <div id="pAdmin" class="panel admin-panel">
+      <div style="font-size:12px;letter-spacing:2px;color:#fbbf24;font-weight:700">ADMIN PANEL (#admin)</div>
+      <h2 style="margin:4px 0 8px">Owner &amp; Staff Control</h2>
+
+      <div class="step">
+        <div class="tag">1. SERVER &amp; IP</div>
+        <label class="lbl" for="admStatus">Status server</label>
+        <select id="admStatus" class="sel" onchange="saveAdminConfig()">
+          <option value="not_ready">Nu e gata server încă.</option>
+          <option value="maintenance">Mentenanță / Whitelist</option>
+          <option value="online">Online / Pregătit</option>
+        </select>
+        <label class="lbl" for="admIp">IP afișat</label>
+        <input id="admIp" class="inp" type="text" value="play.laguna-smp.ro" onchange="saveAdminConfig()">
+        <button class="linkbtn darkbtn" type="button" onclick="copyAdminLink()">Copiază link #admin</button>
+      </div>
+
+      <div class="step">
+        <div class="tag">2. ANUNȚ GLOBAL</div>
+        <label class="lbl" for="admNotice">Banner / MOTD</label>
+        <input id="admNotice" class="inp" type="text" placeholder="Ex: Wipe / Event CPvP sâmbătă la 20:00">
+        <button class="linkbtn warn-pill" type="button" onclick="saveAdminConfig()">Publică anunț</button>
+        <button class="linkbtn darkbtn" type="button" onclick="clearNotice()">Șterge anunț</button>
+      </div>
+
+      <div class="step">
+        <div class="tag">3. MODERAȚIE STAFF</div>
+        <label class="lbl" for="modNick">Nickname jucător</label>
+        <input id="modNick" class="inp" type="text" placeholder="Ex: Player123">
+        <label class="lbl" for="modType">Acțiune</label>
+        <select id="modType" class="sel">
+          <option value="WARN">Warn</option>
+          <option value="MUTE">Mute</option>
+          <option value="KICK">Kick</option>
+          <option value="BAN">Ban</option>
+        </select>
+        <label class="lbl" for="modReason">Motiv &amp; durată</label>
+        <input id="modReason" class="inp" type="text" placeholder="Ex: Spam chat / 1h">
+        <button class="linkbtn" type="button" onclick="generatePunishment()">Generează &amp; Copiază comandă</button>
+        <pre id="modOut"></pre>
+      </div>
+
+      <div class="step">
+        <div class="tag">4. CONTURI &amp; EXPORT</div>
+        <div id="userList" class="list-box">Niciun cont salvat încă.</div>
+        <button class="linkbtn darkbtn" type="button" onclick="exportConfig()">Exportă config JSON</button>
+        <pre id="exportOut"></pre>
+        <div id="admInfo" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+var mode = "login";
+var users = {};
+var currentUser = "";
+var adminCfg = { status: "not_ready", ip: "play.laguna-smp.ro", notice: "" };
+
+function loadSession() {
+  try {
+    var u = localStorage.getItem("laguna_u");
+    if (u) users = JSON.parse(u) || {};
+  } catch (e) {}
+  try {
+    currentUser = localStorage.getItem("laguna_s") || sessionStorage.getItem("laguna_s") || "";
+  } catch (e) {}
+  try {
+    var c = localStorage.getItem("laguna_admin_cfg");
+    if (c) {
+      var parsed = JSON.parse(c);
+      if (parsed && typeof parsed === "object") {
+        adminCfg.status = parsed.status || "not_ready";
+        adminCfg.ip = parsed.ip || "play.laguna-smp.ro";
+        adminCfg.notice = parsed.notice || "";
+      }
+    }
+  } catch (e) {}
+  try {
+    if (!currentUser && window.name && window.name.indexOf("LAGUNA:") === 0) {
+      var d = JSON.parse(window.name.slice(7));
+      if (d && d.users) users = d.users;
+      if (d && d.session) currentUser = d.session;
+    }
+  } catch (e) {}
+}
+
+function saveSession() {
+  try {
+    localStorage.setItem("laguna_u", JSON.stringify(users));
+    if (currentUser) localStorage.setItem("laguna_s", currentUser);
+    else localStorage.removeItem("laguna_s");
+  } catch (e) {}
+  try {
+    if (currentUser) sessionStorage.setItem("laguna_s", currentUser);
+    else sessionStorage.removeItem("laguna_s");
+  } catch (e) {}
+  try {
+    window.name = "LAGUNA:" + JSON.stringify({ users: users, session: currentUser });
+  } catch (e) {}
+}
+
+function applyAdminUI() {
+  document.getElementById("ipDisplay").textContent = adminCfg.ip || "play.laguna-smp.ro";
+  document.getElementById("admStatus").value = adminCfg.status;
+  document.getElementById("admIp").value = adminCfg.ip;
+  document.getElementById("admNotice").value = adminCfg.notice;
+
+  var noticeEl = document.getElementById("globalNotice");
+  if (adminCfg.notice) {
+    noticeEl.textContent = "ANUNȚ: " + adminCfg.notice;
+    noticeEl.classList.add("show");
+  } else {
+    noticeEl.textContent = "";
+    noticeEl.classList.remove("show");
+  }
+
+  var keys = Object.keys(users);
+  document.getElementById("userList").textContent = keys.length
+    ? "Conturi locale (" + keys.length + "): " + keys.join(", ")
+    : "Niciun cont salvat încă.";
+}
+
+function saveAdminConfig() {
+  adminCfg.status = document.getElementById("admStatus").value;
+  adminCfg.ip = (document.getElementById("admIp").value || "play.laguna-smp.ro").trim();
+  adminCfg.notice = (document.getElementById("admNotice").value || "").trim();
+  try { localStorage.setItem("laguna_admin_cfg", JSON.stringify(adminCfg)); } catch (e) {}
+  applyAdminUI();
+  document.getElementById("admInfo").textContent = "Configurația Admin a fost salvată.";
+}
+
+function clearNotice() {
+  document.getElementById("admNotice").value = "";
+  saveAdminConfig();
+}
+
+function syncHash() {
+  if (!currentUser) return;
+  if (location.hash === "#admin") openPanel("pAdmin");
+}
+
+function render() {
+  var auth = document.getElementById("authScreen");
+  var site = document.getElementById("siteScreen");
+  if (currentUser) {
+    auth.style.display = "none";
+    site.style.display = "block";
+    document.getElementById("topNick").textContent = currentUser;
+    applyAdminUI();
+    syncHash();
+  } else {
+    site.style.display = "none";
+    auth.style.display = "block";
+  }
+}
+
+function setMode(m) {
+  mode = m === "reg" ? "reg" : "login";
+  document.getElementById("tLogin").className = "tab" + (mode === "login" ? " active" : "");
+  document.getElementById("tReg").className = "tab" + (mode === "reg" ? " active" : "");
+  document.getElementById("accBtn").textContent = mode === "reg" ? "Creează cont" : "Intră în cont";
+  document.getElementById("accMsg").textContent = "";
+}
+
+function authSubmit() {
+  var raw = (document.getElementById("accUser").value || "").trim();
+  var key = raw.toLowerCase();
+  var pass = document.getElementById("accPass").value || "";
+  var msg = document.getElementById("accMsg");
+
+  if (key.length < 2 || pass.length < 4) {
+    msg.textContent = "User min 2 caractere, parolă min 4 caractere.";
+    return;
+  }
+  if (mode === "login" && users[key] && users[key] !== pass) {
+    msg.textContent = "Parolă greșită.";
+    return;
+  }
+  users[key] = pass;
+  currentUser = raw;
+  saveSession();
+  document.getElementById("accPass").value = "";
+  render();
+}
+
+function logout() {
+  currentUser = "";
+  saveSession();
+  render();
+}
+
+function openPanel(id) {
+  var ids = ["pWelcome", "pInstagram", "pTikTok", "pStore", "pRules", "pSupport", "pAdmin"];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (!el) continue;
+    if (ids[i] === id) el.classList.add("open");
+    else el.classList.remove("open");
+  }
+  document.getElementById("topRole").textContent = id === "pAdmin" ? "Admin" : "Jucător";
+}
+
+function togglePanel(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var willOpen = !el.classList.contains("open");
+  openPanel(willOpen ? id : "");
+}
+
+function generatePunishment() {
+  var nick = (document.getElementById("modNick").value || "").trim();
+  var type = document.getElementById("modType").value;
+  var reason = (document.getElementById("modReason").value || "Regulament").trim();
+  if (!nick) {
+    document.getElementById("admInfo").textContent = "Introdu nickname-ul jucătorului.";
+    return;
+  }
+  var cmd = "/" + type.toLowerCase() + " " + nick + " " + reason;
+  var out = document.getElementById("modOut");
+  out.textContent = cmd;
+  out.style.display = "block";
+  copyText(cmd, "admInfo");
+}
+
+function exportConfig() {
+  var payload = JSON.stringify({
+    adminCfg: adminCfg,
+    usersCount: Object.keys(users).length,
+    exportedBy: currentUser || "guest"
+  }, null, 2);
+  var out = document.getElementById("exportOut");
+  out.textContent = payload;
+  out.style.display = "block";
+  copyText(payload, "admInfo");
+}
+
+function copyAdminLink() {
+  copyText(location.href.split("#")[0] + "#admin", "admInfo");
+}
+
+function copyIp() {
+  var el = document.getElementById("ipMsg");
+  if (adminCfg.status === "not_ready") {
+    el.textContent = "Nu e gata server încă.";
+    return;
+  }
+  if (adminCfg.status === "maintenance") {
+    el.textContent = "Serverul este în mentenanță / whitelist.";
+    return;
+  }
+  copyText(adminCfg.ip || "play.laguna-smp.ro", "ipMsg");
+}
+
+function copyText(txt, id) {
+  var out = document.getElemen
